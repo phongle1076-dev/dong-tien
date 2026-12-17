@@ -1,0 +1,32 @@
+# Sinh các trang bài học trong bai/ từ assets/lessons/*.js
+L=[
+ ('3-2','Fed tăng lãi suất','Bài học tương tác 3D: khi Fed tăng lãi suất, tiền chạy đi đâu. Gạt lãi suất, xem tiền chảy giữa Fed, ngân hàng, hộ gia đình, doanh nghiệp và các thị trường, rồi cố tình làm sụp một ngân hàng.'),
+ ('4-1','Thuế đi đâu','Bài học tương tác 3D: thuế bạn nộp đi đâu. Gạt thuế suất và chi tiêu công, xem tiền chảy vào Kho bạc rồi ra lại nền kinh tế, cố tình tăng thuế giữa suy thoái.'),
+ ('4-2','Thâm hụt ngân sách','Bài học tương tác 3D: chính phủ chi nhiều hơn thu thì lấy tiền ở đâu. Gạt thâm hụt, xem ai mua trái phiếu chính phủ, cố tình gây khủng hoảng trái phiếu kiểu Anh năm 2022.'),
+ ('4-3','Trần nợ công','Bài học tương tác 3D: Mỹ có thể vỡ nợ không. Xem tài khoản Kho bạc cạn dần khi đụng trần nợ, dùng biện pháp phi thường, rồi nâng trần.'),
+ ('4-4','Séc hỗ trợ 2020','Bài học tương tác 3D: tấm séc hỗ trợ năm 2020 đã đi đâu. Gạt quy mô séc, bật QE, làm nghẽn chuỗi cung ứng, rồi kéo lạm phát xuống.'),
+]
+scripts='''<script src="https://cdn.jsdelivr.net/npm/three@0.147.0/build/three.min.js" integrity="sha384-vV17nr/rMaJqmeZkFUzXLpHdQ+ME5QHKdydaqqN+3Ga39RJlNrTatJxHwGV4ml2C" crossorigin="anonymous"></script>
+<script src="https://cdn.jsdelivr.net/npm/three@0.147.0/examples/js/controls/OrbitControls.js" integrity="sha384-I0DMsfimAPIqWT8lF+oA997gRgdUi3jhidoTq3fN0zmn35smXZukD01FLnsPRU9i" crossorigin="anonymous"></script>'''
+for f,t,d in L:
+    html=f'''<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>{t} · Dòng tiền vận hành thế nào</title>
+<meta name="description" content="{d}">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../assets/engine.css">
+</head>
+<body>
+<p style="padding:24px">Đang tải bài học…</p>
+{scripts}
+<script src="../assets/engine.js"></script>
+<script src="../assets/lessons/{f}.js"></script>
+</body>
+</html>
+'''
+    import os
+    if os.path.exists(f'assets/lessons/{f}.js'): open(f'bai/{f}.html','w').write(html)
