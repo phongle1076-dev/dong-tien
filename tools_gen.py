@@ -1,3 +1,4 @@
+import os
 # Sinh các trang bài học trong bai/ từ assets/lessons/*.js
 L=[
  ('3-1','Fed là ai','Bài học tương tác 3D: Fed thực sự là ai. Nhiệm vụ kép, niềm tin vào mục tiêu 2%, áp lực chính trị và liều thuốc Volcker.'),
@@ -14,11 +15,18 @@ L=[
  ('8-3','Trump và Fed','Bài học tương tác 3D: Tổng thống muốn lãi thấp, Fed nghe ai. Ép Fed hạ lãi và xem vì sao lãi vay mua nhà có thể tăng.'),
  ('8-4','USD yếu','Bài học tương tác 3D: vì sao Nhà Trắng muốn USD yếu hơn. Đường chữ J của thâm hụt thương mại, bán tháo tài sản Mỹ và giá vàng.'),
  ('8-5','Kịch bản đến 2029','Bài học tương tác 3D: bốn kịch bản kinh tế Mỹ đến hết nhiệm kỳ của Trump (1/2029), từ số liệu thật tháng 12/2026.'),
+ ('1-1','Tiền là gì','Bài học tương tác 3D: tờ 100 nghìn trong ví thực ra là gì. Gạt tốc độ in tiền, xem lạm phát và niềm tin, rồi lấy lại niềm tin như Việt Nam năm 1989.'),
+ ('1-2','Ai tạo ra tiền','Bài học tương tác 3D: ai tạo ra tiền. Ngân hàng tạo tiền gửi khi cho vay, trả nợ thì tiền biến mất, vốn và hạn mức tín dụng là giới hạn.'),
+ ('1-3','Lương đi đâu','Bài học tương tác 3D: lương của tôi đi đâu sau khi tiêu. Số nhân chi tiêu, ba chỗ rò và nghịch lý tiết kiệm.'),
+ ('1-4','Nợ và tài sản','Bài học tương tác 3D: vì sao nợ của người này là tài sản của người kia. Cho giá nhà giảm và xem mất mát lan qua bảng cân đối.')
 ]
 scripts='''<script src="https://cdn.jsdelivr.net/npm/three@0.147.0/build/three.min.js" integrity="sha384-vV17nr/rMaJqmeZkFUzXLpHdQ+ME5QHKdydaqqN+3Ga39RJlNrTatJxHwGV4ml2C" crossorigin="anonymous"></script>
 <script src="https://cdn.jsdelivr.net/npm/three@0.147.0/examples/js/controls/OrbitControls.js" integrity="sha384-I0DMsfimAPIqWT8lF+oA997gRgdUi3jhidoTq3fN0zmn35smXZukD01FLnsPRU9i" crossorigin="anonymous"></script>'''
 import time
 VER=time.strftime('%Y%m%d%H%M')
+import glob
+GS='\n'.join(f'<script src="../assets/{os.path.basename(g)}?v={VER}"></script>' for g in sorted(glob.glob('assets/guides[0-9]*.js')))
+import os
 for f,t,d in L:
     html=f'''<!DOCTYPE html>
 <html lang="vi">
@@ -37,8 +45,7 @@ for f,t,d in L:
 <script src="../assets/charts.js?v={VER}"></script>
 <script src="../assets/engine.js?v={VER}"></script>
 <script src="../assets/guides.js?v={VER}"></script>
-<script src="../assets/guides3.js?v={VER}"></script>
-<script src="../assets/guides8.js?v={VER}"></script>
+{GS}
 <script src="../assets/lessons/{f}.js?v={VER}"></script>
 </body>
 </html>
