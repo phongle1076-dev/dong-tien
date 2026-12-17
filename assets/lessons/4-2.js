@@ -11,7 +11,6 @@ function core(S){
 }
 Engine.run({
  id:'4.2',
-  view:{zoom:1.13,tgt:[1.5,0,0]},
  title:'Chính phủ chi nhiều hơn thu thì lấy tiền ở đâu?',
  nodes:{
   tre:{x:0,z:-11,h:6.4,name:'Kho bạc',kind:'treasury',gauge:[-5.4,0.6],gaugeColor:0x3d6fb6,s:[480,70]},

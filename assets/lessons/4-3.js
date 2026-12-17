@@ -12,7 +12,6 @@ function core(S){
 }
 Engine.run({
  id:'4.3',
-  view:{zoom:1.13,tgt:[1.5,0,0]},
  title:'Mỹ có thể vỡ nợ không?',
  nodes:{
   cap:{x:-13,z:-10,h:7.6,name:'Quốc hội',kind:'capitol',s:[130,70]},

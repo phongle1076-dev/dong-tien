@@ -7,32 +7,33 @@
 <meta name="description" content="Khóa học tương tác về tài chính: kéo công tắc chính sách, xem tiền chảy giữa Fed, ngân hàng, hộ gia đình, doanh nghiệp và các thị trường, rồi cố tình làm hỏng để hiểu điều gì bảo vệ hệ thống.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/engine.css">
 <style>
-:root{color-scheme:light dark;--bg:light-dark(#e7e4df,#171513);--panel:light-dark(#ffffff,#221f1c);--ink:light-dark(#141210,#ece8e2);--mute:light-dark(#5e5852,#a39c94);--line:light-dark(#cfcac3,#3a3531);--acc:#c8371e;--soft:light-dark(#f4f2ee,#1c1a17)}
+:root{--bg:#f3ecdd;--panel:#fbf7ee;--mute:#6b6658;--line:#d9cfba;--acc:#c8371e;--soft:#efe6d3}
 *{box-sizing:border-box;min-width:0}
 body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 "Be Vietnam Pro",system-ui,sans-serif;overflow-x:clip}
 a{color:inherit}
 :focus-visible{outline:3px solid var(--acc);outline-offset:2px}
 .band{padding:clamp(28px,5vw,64px) max(5vw,16px)}
 .in{max-width:1240px;margin:0 auto}
-header{background:#141210;color:#ece8e2}
+header.band{background:#141210;color:#ece8e2}
 .hero{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.1fr);gap:clamp(20px,4vw,56px);align-items:center}
 h1{font-size:clamp(34px,5vw,52px);line-height:1.05;margin:0 0 16px}
 .lead{font-size:18px;max-width:34em;opacity:.9;margin:0 0 24px}
 .cta{display:inline-flex;align-items:center;min-height:48px;padding:10px 20px;border-radius:8px;background:var(--acc);color:#fff;text-decoration:none;font-weight:700}
 .prog{margin-top:14px;font-size:14px;opacity:.75}
-svg{width:100%;height:auto;display:block}
+#hs{width:100%;height:auto;display:block}
 .n rect{fill:#221f1c;stroke:#ece8e2;stroke-width:2}
 .n text{fill:#ece8e2;font:700 16px "Be Vietnam Pro",sans-serif;text-anchor:middle}
 .e{fill:none;stroke:#4a443e;stroke-width:5;stroke-linecap:round}
 .d{fill:#ece8e2}.d.r{fill:var(--acc)}
 .how{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:16px;margin:0}
-.how div{background:var(--panel);border-radius:12px;padding:18px}
+.how div{background:var(--panel);border:1.5px solid var(--line);border-radius:12px;padding:18px}
 .how b{display:block;font-size:18px;margin-bottom:4px}
 .how p{margin:0;color:var(--mute)}
 h2{font-size:clamp(26px,3vw,34px);line-height:1.1;margin:0 0 20px}
 .chs{display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:16px}
-.ch{background:var(--panel);border-radius:12px;padding:18px 20px}
+.ch{background:var(--panel);border:1.5px solid var(--line);border-radius:12px;padding:18px 20px}
 .ch h3{margin:0 0 10px;font-size:18px}
 .ch ol{list-style:none;margin:0;padding:0}
 .ch li{display:flex;gap:10px;padding:7px 0;border-top:1px solid var(--line);font-size:15px;color:var(--mute)}
@@ -47,13 +48,14 @@ footer{font-size:14px;color:var(--mute)}
 </style>
 </head>
 <body>
+<div id="topbar"></div>
 <header class="band">
  <div class="in hero">
   <div>
    <h1>Dòng tiền vận hành thế nào</h1>
    <p class="lead">Một khóa học tài chính mà bạn tự tay vận hành. Gạt lãi suất, bật in tiền, tăng thuế, rồi xem tiền chảy giữa Fed, ngân hàng, hộ gia đình, doanh nghiệp và thị trường. Sau đó cố tình làm hỏng để thấy điều gì giữ cho hệ thống đứng vững.</p>
-   <a class="cta" href="bai/3-2.html">Vào bài mẫu: Fed tăng lãi suất</a>
-   <div class="prog" id="prog">7 chương · 31 bài · 1 bài đã mở</div>
+   <a class="cta" href="bai/3-2.html">Mở sa bàn 3D</a> <a class="cta" style="background:transparent;border:1.5px solid #ece8e2;margin-left:8px" href="huong-dan.html">Hướng dẫn khóa học</a>
+   <div class="prog" id="prog">7 chương · 31 bài · 5 bài đã mở</div>
   </div>
   <svg viewBox="0 0 560 360" role="img" aria-label="Sơ đồ tiền chảy giữa Fed, ngân hàng, hộ gia đình, doanh nghiệp và thị trường" id="hs"></svg>
  </div>
@@ -70,9 +72,9 @@ footer{font-size:14px;color:var(--mute)}
  </div>
 </section>
 
-<section class="band" style="padding-top:0">
+<section class="band" style="padding-top:0" id="lo-trinh">
  <div class="in">
-  <h2>Chương trình học</h2>
+  <h2>Lộ trình 31 bài</h2>
   <div class="chs" id="chs"></div>
  </div>
 </section>
@@ -93,7 +95,7 @@ const CH=[
 const LIVE={'3.2':'bai/3-2.html','4.1':'bai/4-1.html','4.2':'bai/4-2.html','4.3':'bai/4-3.html','4.4':'bai/4-4.html'};
 const isDone=k=>{try{return localStorage.getItem('fin-'+k)==='1'}catch(e){return false}};
 document.getElementById('chs').innerHTML=CH.map(([t,ls],ci)=>`<div class="ch"><h3>Chương ${ci+1}. ${t}</h3><ol>${ls.map((l,li)=>{const k=`${ci+1}.${li+1}`,u=LIVE[k];return u?`<li class="on"><span>${k}</span><a href="${u}">${l}</a><em class="tag">${isDone(k)?'Đã xong':'Mở'}</em></li>`:`<li><span>${k}</span>${l}<em class="tag" style="color:var(--mute);font-weight:400">Sắp có</em></li>`}).join('')}</ol></div>`).join('');
-if(done)document.getElementById('prog').textContent='7 chương · 31 bài · bạn đã xong 1/31';
+{const n=Object.keys(LIVE).filter(isDone).length;if(n)document.getElementById('prog').textContent=`7 chương · 31 bài · 5 bài đã mở · bạn đã xong ${n}`}
 
 /* hero diagram */
 const NS='http://www.w3.org/2000/svg',s=document.getElementById('hs');
@@ -108,5 +110,7 @@ function f(now){const t=now/1000;for(const e of P)e.d.forEach((c,i)=>{const pt=e
 requestAnimationFrame(f);
 }
 </script>
+<script src="assets/engine.js"></script>
+<script>document.getElementById('topbar').outerHTML=Engine.topbar('./',null);Engine.wireTop();</script>
 </body>
 </html>

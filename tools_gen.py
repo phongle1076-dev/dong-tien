@@ -24,6 +24,7 @@ for f,t,d in L:
 <p style="padding:24px">Đang tải bài học…</p>
 {scripts}
 <script src="../assets/engine.js"></script>
+<script src="../assets/guides.js"></script>
 <script src="../assets/lessons/{f}.js"></script>
 </body>
 </html>

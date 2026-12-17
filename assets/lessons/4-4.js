@@ -12,7 +12,6 @@ function core(S){
 }
 Engine.run({
  id:'4.4',
-  view:{zoom:1.13,tgt:[1.5,0,0]},
  title:'Tấm séc hỗ trợ năm 2020 đã đi đâu?',
  nodes:{
   tre:{x:0,z:-11,h:6.4,name:'Kho bạc',kind:'treasury',s:[480,70]},
