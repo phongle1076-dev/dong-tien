@@ -27,7 +27,11 @@ L=[
  ('5-1','Tiền tiết kiệm đi đâu','Ngân hàng nhận tiền gửi ngắn hạn, cho vay dài hạn, và điều gì xảy ra khi mọi người cùng rút.'),
  ('5-2','Vốn đệm ngân hàng','Đòn bẩy, ROE và vì sao ngân hàng cần vốn đệm theo chuẩn Basel.'),
  ('5-3','Quỹ tiền tệ','Quỹ thị trường tiền tệ, lời hứa 1 USD và cơn rút tiền năm 2008.'),
- ('5-4','Khủng hoảng 2008','Từ giá nhà Mỹ đến Lehman, thị trường liên ngân hàng đóng băng và thất nghiệp.')
+ ('5-4','Khủng hoảng 2008','Từ giá nhà Mỹ đến Lehman, thị trường liên ngân hàng đóng băng và thất nghiệp.'),
+ ('6-1','Lãi lỗ quán cà phê','Báo cáo kết quả kinh doanh, chi phí cố định, điểm hòa vốn qua một quán cà phê.'),
+ ('6-2','Bảng cân đối','Tài sản bằng nợ cộng vốn chủ, tỷ lệ nợ/vốn và thanh toán hiện hành.'),
+ ('6-3','Có lãi vẫn phá sản','Lợi nhuận khác tiền mặt: vốn lưu động và chu kỳ chuyển đổi tiền.'),
+ ('6-4','Lãi suất và doanh nghiệp','Ba công ty, ba cách vay nợ, ai khổ nhất khi lãi suất tăng.')
 ]
 scripts='''<script src="https://cdn.jsdelivr.net/npm/three@0.147.0/build/three.min.js" integrity="sha384-vV17nr/rMaJqmeZkFUzXLpHdQ+ME5QHKdydaqqN+3Ga39RJlNrTatJxHwGV4ml2C" crossorigin="anonymous"></script>
 <script src="https://cdn.jsdelivr.net/npm/three@0.147.0/examples/js/controls/OrbitControls.js" integrity="sha384-I0DMsfimAPIqWT8lF+oA997gRgdUi3jhidoTq3fN0zmn35smXZukD01FLnsPRU9i" crossorigin="anonymous"></script>'''
