@@ -304,7 +304,7 @@ function run(L){
     const btn=(b,cl)=>`<button class="btn${cl}${S[b.act]?' on':''}" data-act="${b.act}" aria-pressed="${!!S[b.act]}">${b.label}</button>`;
     return `<h2>Dòng tiền</h2><p>${L.flIntro}</p>
      <div class="status" data-live="story">${L.story(S,C)}</div>
-     <div class="cbox"><h3>Diễn biến theo tháng</h3><svg id="chart" role="img" aria-label="Biểu đồ diễn biến theo tháng"></svg></div>
+     <div class="cbox"><h3>Diễn biến theo ${L.unit||'tháng'}</h3><svg id="chart" role="img" aria-label="Biểu đồ diễn biến theo tháng"></svg></div>
      ${sl?`<div class="box plain"><h3>Công tắc khác</h3>${sl}</div>`:''}
      <div class="box warn"><h3>Cố tình làm hỏng</h3>${L.breaks.map(b=>btn(b,' x')).join('')}</div>
      <div class="box"><h3>Cầu chì bảo vệ</h3>${L.fuses.map(b=>btn(b,'')).join('')}<button class="btn rs" data-act="reset">Đặt lại</button></div>
@@ -327,7 +327,7 @@ function run(L){
       const v=h[h.length-1].s[j];ends.push({y:Y(v),t:`${sr.lab} ${nf(v,1)}`,col:sr.col,x:X(h.length-1)})});
     ends.sort((a,b)=>a.y-b.y);for(let i=1;i<ends.length;i++)if(ends[i].y-ends[i-1].y<12)ends[i].y=ends[i-1].y+12;
     for(const e of ends)o+=`<circle cx="${e.x}" cy="${e.y}" r="3" fill="${e.col}"/><text x="${W-p.r+4}" y="${e.y+4}" font-size="10.5" font-weight="700" fill="${e.col}">${e.t}</text>`;
-    o+=`<text x="${p.l}" y="${Hh-2}" font-size="10" fill="#6b6658">tháng ${h[0].m}</text><text x="${W-p.r}" y="${Hh-2}" font-size="10" fill="#6b6658" text-anchor="end">${n-1+h[0].m}</text>`;
+    o+=`<text x="${p.l}" y="${Hh-2}" font-size="10" fill="#6b6658">${L.unit||'tháng'} ${h[0].m}</text><text x="${W-p.r}" y="${Hh-2}" font-size="10" fill="#6b6658" text-anchor="end">${n-1+h[0].m}</text>`;
     s.innerHTML=o;
   }
   function ticks(){const t=L.tickers(S,C),h0=S.hist[0];

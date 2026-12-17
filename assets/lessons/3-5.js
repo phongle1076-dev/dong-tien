@@ -26,6 +26,7 @@ Engine.run({
   show:S=>S.un+'%',set:(S,v)=>{S.un=v},note:S=>S.un>=85?'như SVB: khách là công ty khởi nghiệp':S.un>=50?'cao':'phần lớn là tài khoản nhỏ, được bảo hiểm'},
  sliders:[{k:'lossP',label:'Lỗ chưa ghi nhận trên trái phiếu',min:0,max:30,step:1,fmt:v=>v+'%'}],
  monthLabel:S=>'Ngày '+(S.m+1),
+ unit:'ngày',
  fresh:()=>({un:94,lossP:15,dep:92,cash:8,face:60,fear:0.02,fedLoan:0,sold:0,dead:false,sold2:false,rumor:false,annc:false,btfp:false,guar:false,resol:false,big:100,fund:100,wdToday:0,failed:false,saved:false,usedFuse:false,lowRun:0,rumorDay:null}),
  calc(S){const mv=S.face*(1-S.lossP/100);
   const assets=S.cash+mv+LOANS,cap=assets-S.dep-S.fedLoan;
