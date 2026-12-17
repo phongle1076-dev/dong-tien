@@ -9,6 +9,11 @@ L=[
  ('4-2','Thâm hụt ngân sách','Bài học tương tác 3D: chính phủ chi nhiều hơn thu thì lấy tiền ở đâu. Gạt thâm hụt, xem ai mua trái phiếu chính phủ, cố tình gây khủng hoảng trái phiếu kiểu Anh năm 2022.'),
  ('4-3','Trần nợ công','Bài học tương tác 3D: Mỹ có thể vỡ nợ không. Xem tài khoản Kho bạc cạn dần khi đụng trần nợ, dùng biện pháp phi thường, rồi nâng trần.'),
  ('4-4','Séc hỗ trợ 2020','Bài học tương tác 3D: tấm séc hỗ trợ năm 2020 đã đi đâu. Gạt quy mô séc, bật QE, làm nghẽn chuỗi cung ứng, rồi kéo lạm phát xuống.'),
+ ('8-1','Thuế quan của Trump','Bài học tương tác 3D: thuế quan ai thực sự trả tiền. Từ chiến tranh thương mại 2018 đến phán quyết của Tòa án Tối cao năm 2026, xem tiền thuế chảy từ nhà nhập khẩu tới người tiêu dùng.'),
+ ('8-2','Cắt thuế và thâm hụt','Bài học tương tác 3D: cắt thuế 2017 và 2025, ai bù phần thiếu. Gạt quy mô cắt thuế, thử thuế quan và cắt chi để bù, xem nợ và chi trả lãi.'),
+ ('8-3','Trump và Fed','Bài học tương tác 3D: Tổng thống muốn lãi thấp, Fed nghe ai. Ép Fed hạ lãi và xem vì sao lãi vay mua nhà có thể tăng.'),
+ ('8-4','USD yếu','Bài học tương tác 3D: vì sao Nhà Trắng muốn USD yếu hơn. Đường chữ J của thâm hụt thương mại, bán tháo tài sản Mỹ và giá vàng.'),
+ ('8-5','Kịch bản đến 2029','Bài học tương tác 3D: bốn kịch bản kinh tế Mỹ đến hết nhiệm kỳ của Trump (1/2029), từ số liệu thật tháng 12/2026.'),
 ]
 scripts='''<script src="https://cdn.jsdelivr.net/npm/three@0.147.0/build/three.min.js" integrity="sha384-vV17nr/rMaJqmeZkFUzXLpHdQ+ME5QHKdydaqqN+3Ga39RJlNrTatJxHwGV4ml2C" crossorigin="anonymous"></script>
 <script src="https://cdn.jsdelivr.net/npm/three@0.147.0/examples/js/controls/OrbitControls.js" integrity="sha384-I0DMsfimAPIqWT8lF+oA997gRgdUi3jhidoTq3fN0zmn35smXZukD01FLnsPRU9i" crossorigin="anonymous"></script>'''
@@ -32,6 +37,7 @@ for f,t,d in L:
 <script src="../assets/engine.js?v={VER}"></script>
 <script src="../assets/guides.js?v={VER}"></script>
 <script src="../assets/guides3.js?v={VER}"></script>
+<script src="../assets/guides8.js?v={VER}"></script>
 <script src="../assets/lessons/{f}.js?v={VER}"></script>
 </body>
 </html>

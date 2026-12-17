@@ -12,9 +12,10 @@ const CH=[
  ['Chính phủ và Kho bạc',['Thuế tôi nộp đi đâu?','Chi nhiều hơn thu thì lấy tiền ở đâu?','Mỹ có thể vỡ nợ không?','Tấm séc hỗ trợ năm 2020 đã đi đâu?']],
  ['Ngân hàng và hệ thống tài chính',['Ngân hàng làm gì với tiền tiết kiệm của tôi?','Vì sao ngân hàng cần vốn đệm?','Quỹ tiền tệ có an toàn như gửi ngân hàng?','Khủng hoảng 2008 lan ra thế nào?']],
  ['Đọc báo cáo tài chính',['Quán cà phê kiếm lời thế nào?','Công ty sở hữu gì và nợ ai?','Vì sao có lãi mà vẫn phá sản?','Lãi suất tăng thì công ty nào khổ nhất?']],
- ['Cổ phiếu, trái phiếu, vàng, bạc',['Giá cổ phiếu đến từ đâu?','Vì sao lãi suất tăng thì trái phiếu giảm giá?','Vì sao người ta chạy về vàng khi sợ?','Đường cong lợi suất đảo ngược báo hiệu gì?','Vì sao không bỏ hết trứng vào một giỏ?']]
+ ['Cổ phiếu, trái phiếu, vàng, bạc',['Giá cổ phiếu đến từ đâu?','Vì sao lãi suất tăng thì trái phiếu giảm giá?','Vì sao người ta chạy về vàng khi sợ?','Đường cong lợi suất đảo ngược báo hiệu gì?','Vì sao không bỏ hết trứng vào một giỏ?']],
+ ['Playbook kinh tế của Trump (2017–2029)',['Thuế quan: ai thực sự trả tiền?','Cắt thuế 2017 và 2025: ai bù phần thiếu?','Tổng thống muốn lãi thấp, Fed nghe ai?','Vì sao Nhà Trắng muốn USD yếu hơn?','Kịch bản đến hết nhiệm kỳ (1/2029)']]
 ];
-const LIVE=['3.1','3.2','3.3','3.4','3.5','4.1','4.2','4.3','4.4'];
+const LIVE=['3.1','3.2','3.3','3.4','3.5','4.1','4.2','4.3','4.4','8.1','8.2','8.3','8.4','8.5'];
 const isDone=id=>{try{return localStorage.getItem('fin-'+id)==='1'}catch(e){return false}};
 
 /* ---------- ui helpers for lesson configs ---------- */
@@ -53,7 +54,7 @@ function topbar(root,cur){
    <a role="menuitem" href="${cur?'#ws':root+'bai/'+LIVE[0].replace('.','-')+'.html'}" ${cur?'aria-current="page"':''}>${ICON.book} Không gian học 3D</a>
    ${cur?`<a role="menuitem" href="#guide">${ICON.book} Phân tích bài này</a>`:''}
    <a role="menuitem" href="${root}huong-dan.html" ${cur===false?'aria-current="page"':''}>${ICON.book} Hướng dẫn khóa học</a>
-   <a role="menuitem" href="${root}#lo-trinh">${ICON.book} Lộ trình 31 bài</a>
+   <a role="menuitem" href="${root}#lo-trinh">${ICON.book} Lộ trình ${ORDER.length} bài</a>
    <hr><small>Mỗi bài là một sa bàn 3D: gạt công tắc, làm hỏng có chủ đích, rồi đọc phần phân tích bên dưới.</small>
   </div></div>
  <div class="tr"><span class="pchip">Đã xong <b id="pall">0/${ORDER.length}</b><span class="pbar"><i id="pbar"></i></span></span></div>
@@ -306,6 +307,7 @@ function run(L){
      <div class="status" data-live="story">${L.story(S,C)}</div>
      <div class="cbox"><h3>Diễn biến theo ${L.unit||'tháng'}</h3><svg id="chart" role="img" aria-label="Biểu đồ diễn biến theo tháng"></svg></div>
      ${sl?`<div class="box plain"><h3>Công tắc khác</h3>${sl}</div>`:''}
+     ${L.scen?`<div class="box plain"><h3>${L.scenTitle||'Chọn kịch bản'}</h3>${L.scen.map(o=>btn(o,' sc')).join('')}${L.scenNote?`<p class="note">${L.scenNote}</p>`:''}</div>`:''}
      <div class="box warn"><h3>Cố tình làm hỏng</h3>${L.breaks.map(b=>btn(b,' x')).join('')}</div>
      <div class="box"><h3>Cầu chì bảo vệ</h3>${L.fuses.map(b=>btn(b,'')).join('')}<button class="btn rs" data-act="reset">Đặt lại</button></div>
      <h3>Sơ đồ</h3><svg id="sch" viewBox="0 0 960 600" role="img" aria-label="Sơ đồ dòng tiền đồng bộ với cảnh 3D"></svg>

@@ -243,3 +243,10 @@ article.ga{max-width:760px}
  .myth{grid-template-columns:1fr}
 }
 @media(prefers-reduced-motion:reduce){*{transition:none!important}}
+.cards>div{background:var(--card);border:1.5px solid var(--line);border-radius:12px;padding:12px 14px}
+.cards>div b{display:block;margin-bottom:4px}
+.cards>div p{margin:0;font-size:14px}
+ul.src{padding-left:18px;margin:0 0 8px}
+ul.src li{margin:4px 0}
+ul.src a{color:var(--teal);word-break:break-word}
+.btn.sc{text-align:left}
