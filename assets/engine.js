@@ -312,7 +312,8 @@ function run(L){
     const btn=(b,cl)=>`<button class="btn${cl}${S[b.act]?' on':''}" data-act="${b.act}" aria-pressed="${!!S[b.act]}">${b.label}</button>`;
     return `<h2>Dòng tiền</h2><p>${L.flIntro}</p>
      <div class="status" data-live="story">${L.story(S,C)}</div>
-     <div class="cbox"><h3>Diễn biến theo ${L.unit||'tháng'}</h3><svg id="chart" role="img" aria-label="Biểu đồ diễn biến theo tháng"></svg></div>
+     <div class="cbox"><div class="chd"><h3>Diễn biến theo ${L.unit||'tháng'}</h3><button class="cbig" type="button" data-big aria-label="Phóng to biểu đồ">⤢ Phóng to</button></div><div id="chart"></div><p class="note">Rê chuột lên biểu đồ để xem số từng ${L.unit||'tháng'}. Bấm vào chú thích để ẩn hoặc hiện một đường.</p></div>
+     ${L.cmp?`<div class="cbox"><div class="chd"><h3>${L.cmp.title}</h3><button class="cbig" type="button" data-big aria-label="Phóng to biểu đồ">⤢ Phóng to</button></div><div class="row cmrow">${L.cmp.metrics.map(x=>`<button class="chip" data-cm="${x[0]}">${x[1]}</button>`).join('')}</div><div id="cmpc"></div><p class="note">${L.cmp.note||''}</p></div>`:''}
      ${sl?`<div class="box plain"><h3>Chỉnh giả định</h3>${sl}</div>`:''}
      ${L.scen?`<div class="box plain"><h3>${L.scenTitle||'Chọn kịch bản'}</h3>${L.scen.map(o=>btn(o,' sc')).join('')}${L.scenNote?`<p class="note">${L.scenNote}</p>`:''}</div>`:''}
      <div class="box warn"><h3>Cố tình làm hỏng</h3>${L.breaks.map(b=>btn(b,' x')).join('')}</div>
@@ -328,17 +329,17 @@ function run(L){
     return `<h2>Các khối</h2><p>Bấm vào một khối trên sa bàn để nhảy tới nó.</p>`+Object.keys(b).map(k=>`<div class="${cls(k)}" id="b-${k}"><h4>${L.nodes[k]?L.nodes[k].name:k}</h4>${b[k]}</div>`).join('')}
 
   function chart(){
-    const s=$('chart');if(!s)return;const W=s.clientWidth||300,Hh=s.clientHeight||130,h=S.hist,p={l:22,r:104,t:8,b:16};if(!h.length){s.innerHTML='';return}
-    const [y0,y1]=L.chartRange,n=Math.max(24,h.length),X=i=>p.l+i/(n-1)*(W-p.l-p.r),Y=v=>Hh-p.b-(clamp(v,y0,y1)-y0)/(y1-y0)*(Hh-p.t-p.b);
-    let o='';const st=(y1-y0)/4;for(let i=0;i<=4;i++){const g=y0+st*i;o+=`<line x1="${p.l}" x2="${W-p.r}" y1="${Y(g)}" y2="${Y(g)}" stroke="#e6ddca"/><text x="${p.l-4}" y="${Y(g)+4}" font-size="10" fill="#6b6658" text-anchor="end">${nf(g,0)}</text>`}
-    const ends=[];
-    L.series.forEach((sr,j)=>{o+=`<polyline fill="none" stroke="${sr.col}" stroke-width="2.5" stroke-linejoin="round" points="${h.map((d,i)=>X(i).toFixed(1)+','+Y(d.s[j]).toFixed(1)).join(' ')}"/>`;
-      const v=h[h.length-1].s[j];ends.push({y:Y(v),t:`${sr.lab} ${nf(v,1)}`,col:sr.col,x:X(h.length-1)})});
-    ends.sort((a,b)=>a.y-b.y);for(let i=1;i<ends.length;i++)if(ends[i].y-ends[i-1].y<12)ends[i].y=ends[i-1].y+12;
-    for(const e of ends)o+=`<circle cx="${e.x}" cy="${e.y}" r="3" fill="${e.col}"/><text x="${W-p.r+4}" y="${e.y+4}" font-size="10.5" font-weight="700" fill="${e.col}">${e.t}</text>`;
-    o+=`<text x="${p.l}" y="${Hh-2}" font-size="10" fill="#6b6658">${L.unit||'tháng'} ${h[0].m}</text><text x="${W-p.r}" y="${Hh-2}" font-size="10" fill="#6b6658" text-anchor="end">${n-1+h[0].m}</text>`;
-    s.innerHTML=o;
+    const el=$('chart');if(!el||!window.DTChart)return;const h=S.hist;if(!h.length)return;
+    const lab=d=>L.monthLabel?L.monthLabel(Object.assign({},S,{m:d.m})):`${L.unit||'tháng'} ${d.m}`;
+    DTChart.draw(el,{title:'Diễn biến mô phỏng',x:h.map(lab),series:L.series.map((sr,j)=>({name:sr.lab,col:sr.col,data:h.map(d=>d.s[j])})),yMin:L.chartRange[0],yMax:L.chartRange[1],pad:24,h:el.closest('.big')?Math.max(260,innerHeight*0.62):160,dec:1});
+    if(L.cmp)cmpChart();
   }
+  let cmpKey='',cmpData=null;
+  function cmpChart(){const el=$('cmpc');if(!el)return;const key=JSON.stringify((L.sliders||[]).map(o=>S[o.k]))+S.t+S.cmpM;
+    if(key!==cmpKey){cmpKey=key;cmpData=L.cmp.run(S)}
+    const m=S.cmpM||L.cmp.metrics[0][0],mt=L.cmp.metrics.find(x=>x[0]===m);
+    document.querySelectorAll('[data-cm]').forEach(b=>b.classList.toggle('on',b.dataset.cm===m));
+    DTChart.draw(el,{title:mt[1],x:cmpData.x,series:cmpData.runs.map(r=>({name:r.name,col:r.col,data:r.rows.map(v=>v[m]),dash:r.dash})),unit:mt[2]||'',h:el.closest('.big')?Math.max(260,innerHeight*0.62):170,dec:mt[3]??1})}
   function ticks(){const t=L.tickers(S,C),h0=S.hist[0];
     $('tick').innerHTML=t.map(([l,v,d],i)=>{const b=h0?h0.t[i]:v,ch=b?(v/b-1)*100:0;return `<div class="${ch>=0?'up':''}">${l} <b>${nf(v,d??0)}</b><em>${ch>=0?'▲':'▼'}${nf(Math.abs(ch),0)}%</em></div>`}).join('');
     const n=S.tasks.filter(Boolean).length;$('goal').textContent=`Thử thách ${n}/${S.tasks.length}`;$('goal').classList.toggle('ok',n===S.tasks.length)}
@@ -428,7 +429,10 @@ function run(L){
     tUI();render()});
   $('tabs').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;S.tab=b.dataset.t;setTabs();render(true)});
   const doAct=a=>{if(a==='reset'){const k=S.tasks,tab=S.tab;S=fresh();S.tasks=k;S.tab=tab;C=L.calc(S);snap()}else if(L.actions&&L.actions[a])L.actions[a](S);else S[a]=!S[a];check();render()};
-  $('pane').addEventListener('click',e=>{const b=e.target.closest('[data-act]');if(b)doAct(b.dataset.act)});
+  $('pane').addEventListener('click',e=>{const b=e.target.closest('[data-act]');if(b)doAct(b.dataset.act);
+    const cm=e.target.closest('[data-cm]');if(cm){S.cmpM=cm.dataset.cm;chart()}
+    const bg=e.target.closest('[data-big]');if(bg){const c=bg.closest('.cbox'),on=!c.classList.contains('big');c.classList.toggle('big',on);bg.textContent=on?'✕ Thu nhỏ':'⤢ Phóng to';document.body.classList.toggle('chartbig',on);chart()}});
+  document.addEventListener('keydown',e=>{if(e.key==='Escape'){const c=document.querySelector('.cbox.big');if(c)c.querySelector('[data-big]').click()}});
   $('vRs').addEventListener('click',()=>doAct('reset'));
   $('vLab').addEventListener('click',e=>{const b=e.currentTarget,on=b.getAttribute('aria-pressed')!=='true';b.setAttribute('aria-pressed',on);$('labels').classList.toggle('off',!on)});
   $('pane').addEventListener('input',e=>{const k=e.target.dataset.k;if(!k)return;S[k]=+e.target.value;e.target.previousElementSibling.textContent=(L.sliders.find(o=>o.k===k)).fmt(S[k]);check();render()});
@@ -442,7 +446,7 @@ function run(L){
     if(d&&typeof d==='object'&&d.lesson===L.id&&d.S)S=Object.assign(fresh(),d.S);
     try{if(!window.THREE||!THREE.OrbitControls)throw new Error('three.js chưa tải');G=makeScene(L,api);requestAnimationFrame(()=>$('cv').classList.add('ready'))}catch(err){$('nogl').style.display='grid';$('cv').style.display='none';console.warn(err)}
     setTabs();C=L.calc(S);if(!S.hist.length)snap();render(true);
-    tUI();setTimeout(loop,900/SPD);requestAnimationFrame(frame);
+    tUI();setTimeout(loop,900/SPD);requestAnimationFrame(frame);if(window.DTChart)DTChart.mountAll(document);
   }
   window.claude?.hot?.snapshot?.(()=>({lesson:L.id,S}));
   window.claude?.hot?.ready?window.claude.hot.ready(start):start(window.claude?.hot?.data??{});

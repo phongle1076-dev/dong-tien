@@ -34,6 +34,7 @@ for f,t,d in L:
 <body>
 <p style="padding:24px">Đang tải bài học…</p>
 {scripts}
+<script src="../assets/charts.js?v={VER}"></script>
 <script src="../assets/engine.js?v={VER}"></script>
 <script src="../assets/guides.js?v={VER}"></script>
 <script src="../assets/guides3.js?v={VER}"></script>

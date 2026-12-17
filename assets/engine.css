@@ -129,7 +129,7 @@ input[type=range]{width:100%;height:30px;accent-color:var(--teal);margin:0}
 .status{background:#fff;border:1.5px solid var(--line);border-left:4px solid var(--teal);border-radius:10px;padding:10px 12px;margin:10px 0;font-size:14px}
 .cbox{background:#fff;border:1.5px solid var(--line);border-radius:12px;padding:10px 12px 8px;margin:10px 0}
 .cbox h3{margin:0 0 4px}
-#chart{width:100%;height:140px;display:block}
+
 #sch{width:100%;height:auto;display:block;background:#fff;border:1.5px solid var(--line);border-radius:12px}
 .sn rect{fill:#fff;stroke:var(--ink);stroke-width:2.5}
 .sn.bad rect{stroke:var(--acc);fill:#fff1ee}
@@ -258,3 +258,21 @@ ul.src a{color:var(--teal);word-break:break-word}
 .tset .row{display:flex;flex-wrap:wrap;gap:6px}
 .tset .chip{padding:5px 9px;font-size:13px}
 .tset .note{margin:10px 0 0}
+
+.chd{display:flex;align-items:center;justify-content:space-between;gap:8px}
+.cbig{border:1px solid var(--line);background:var(--card);border-radius:8px;font:inherit;font-size:12px;padding:3px 8px;cursor:pointer;color:var(--ink)}
+.cbox.big{position:fixed;inset:6vh 6vw auto 6vw;z-index:80;box-shadow:0 20px 60px rgba(30,34,53,.35);padding:16px 20px}
+body.chartbig::after{content:"";position:fixed;inset:0;background:rgba(30,34,53,.35);z-index:79}
+.cmrow{display:flex;flex-wrap:wrap;gap:6px;margin:6px 0}
+.dch-w{position:relative}
+.dch svg{width:100%;display:block;touch-action:pan-y}
+.dch-tip{position:absolute;pointer-events:none;background:rgba(255,255,255,.96);border:1px solid var(--line);border-radius:8px;padding:6px 8px;font-size:12px;min-width:130px;box-shadow:0 4px 14px rgba(30,34,53,.12)}
+.dch-tip div{display:flex;align-items:center;gap:6px;white-space:nowrap}
+.dch-tip i,.dch-lg i{display:inline-block;width:10px;height:10px;border-radius:3px;flex:none}
+.dch-tip em{margin-left:auto;padding-left:10px;font-style:normal;font-weight:700;font-variant-numeric:tabular-nums}
+.dch-lg{display:flex;flex-wrap:wrap;gap:4px 10px;margin-top:4px}
+.dch-lg button{display:flex;align-items:center;gap:5px;border:0;background:none;font:inherit;font-size:12px;color:var(--ink);cursor:pointer;padding:2px 0}
+.dch-lg button.off{opacity:.4;text-decoration:line-through}
+.dch-lg em{font-style:normal;font-weight:700;color:var(--mute)}
+.dfig{margin:18px 0;background:#fff;border:1.5px solid var(--line);border-radius:12px;padding:12px 14px}
+.dfig figcaption{font-weight:700;margin-bottom:6px}

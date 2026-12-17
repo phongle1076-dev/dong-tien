@@ -24,7 +24,7 @@ function core(S){
   const g=1.8+S.ai+S.pi-0.5*(S.u-4.2)-(S.rec?2:0);
   return {forced,cred,tay,tarRev,int,def,tp,yT,g,hh:S.pl*1350};
 }
-Engine.run({
+const L8={
  id:'8.5',
  title:'Kịch bản đến hết nhiệm kỳ (1/2029)',
  monthLabel:S=>{const i=11+S.m;return `${MON[i%12]}/${2026+Math.floor(i/12)}`},
@@ -53,6 +53,13 @@ Engine.run({
  scen:[{act:'base',label:SC.base.name},{act:'esc',label:SC.esc.name},{act:'pre',label:SC.pre.name},{act:'calm',label:SC.calm.name}],
  scenTitle:'Chọn kịch bản (chạy lại từ 12/2026)',
  scenNote:'Đây là mô hình để học cách các lực kéo nhau, không phải dự báo. Vẫn có thể kéo thanh trượt hoặc bật nút trong lúc chạy.',
+ cmp:{title:'So sánh 4 kịch bản đến 1/2029',note:'Mỗi đường là một kịch bản chạy từ 12/2026 với cùng các giả định bạn đang chỉnh (giá dầu, AI, mức lãi bị ép, tốc độ vào giá). Kéo thanh giả định để xem cả 4 đường thay đổi.',
+  metrics:[['pi','Lạm phát','%',1],['u','Thất nghiệp','%',1],['r','Lãi Fed','%',2],['y','Lợi suất 10 năm','%',2],['def','Thâm hụt','% GDP',1],['debt','Nợ/GDP','% GDP',0]],
+  run(S){const cols={base:'#1e2235',esc:'#c8371e',pre:'#e2a72e',calm:'#2a8c82'},x=[],runs=[];
+   for(const k of Object.keys(SC)){const T={oil:S.oil,ai:S.ai,prs:S.prs,spd:S.spd};start(T,k);const rows=[];
+    for(let m=0;m<=END;m++){if(m>0){T.m=m;L8.step(T)}const c=core(T);rows.push({pi:T.pi,u:T.u,r:T.r,y:T.y,def:c.def,debt:T.debt});if(runs.length===0)x.push(L8.monthLabel(T))}
+    runs.push({name:SC[k].name,col:cols[k],rows,dash:k==='pre'})}
+   return {x,runs}}},
  fresh:()=>{const S={};start(S,'base');S.play=true;S.done1=false;S.soft=false;S.backf=false;return S},
  calc:core,
  flows(S,c){const k=v=>clamp(v,0,1);return {wp:k(S.t/20+0.1),wf:S.press?(c.forced?0.95:0.5):0,pt:k(c.tarRev/1.2),ph:k(S.t/20),fh:k(S.r/7),tb:k(c.def/9),bf:k(S.y/7),hf:k(0.65-(S.u-4)/8)}},
@@ -111,5 +118,6 @@ Engine.run({
   <div class="eq">Lợi suất 10 năm = ½·lãi Fed + ½·lãi trung tính + phần bù ${nf(c.tp,2)} = <b>${pct(c.yT,2)}</b></div>
   <div class="eq">Nợ/GDP thay đổi mỗi năm ≈ thâm hụt − tăng trưởng danh nghĩa × nợ = ${nf(c.def,2)} − ${nf(c.g,2)} × ${nf(S.debt/100,2)} = <b>${pct(c.def-c.g*S.debt/100,2)}</b></div>
   <p>Mọi hệ số được chọn để khớp điểm xuất phát 12/2026 và các nghiên cứu phổ biến về độ nhạy (thuế quan vào giá, kỳ vọng vào lợi suất). Chúng đơn giản hơn nhiều so với mô hình của CBO hay Fed.</p>`}
-});
+};
+Engine.run(L8);
 }

@@ -1,6 +1,31 @@
 /* Phần phân tích cho chương 8: Playbook kinh tế của Trump. Số liệu cập nhật đến 12/2026. */
 (function(){
 const src=l=>`<ul class="src">${l.map(([t,u])=>`<li><a href="${u}" target="_blank" rel="noopener">${t}</a></li>`).join('')}</ul><p class="note">Số liệu cập nhật đến giữa tháng 12/2026. Chương này mô tả chính sách và cơ chế, không đánh giá đúng sai về chính trị.</p>`;
+const Y=['2017','2018','2019','2020','2021','2022','2023','2024','2025','2026'];
+const BANDS=[{from:'2017',to:'2020',label:'Trump 1',col:'#c8371e'},{from:'2021',to:'2024',label:'Biden',col:'#3d6fb6'},{from:'2025',to:'2026',label:'Trump 2',col:'#c8371e'}];
+const F=o=>window.DTChart?DTChart.fig(o):'';
+const CH8={
+ tariffRev:F({title:'Thu thuế quan liên bang theo năm tài khóa (tỷ USD)',type:'bar',x:Y,bands:BANDS,unit:'tỷ USD',dec:0,h:200,
+  series:[{name:'Thu thuế quan',col:'#2a8c82',data:[35,41,71,68,80,100,93,77,195,178]}],
+  note:'Năm tài khóa kết thúc 30/9. 2026 là thu ròng sau khi hoàn khoảng 130 tỷ USD thuế IEEPA, ước từ mức giảm 11% CBO công bố. Nguồn: Bộ Tài chính Mỹ, CBO, American Action Forum.'}),
+ deficit:F({title:'Thâm hụt ngân sách liên bang (% GDP)',type:'bar',x:Y,bands:BANDS,unit:'% GDP',dec:1,h:200,
+  series:[{name:'Thâm hụt',col:'#c8371e',data:[3.4,3.8,4.6,14.7,12.3,5.4,6.3,6.3,5.8,6.2]}],
+  note:'Năm tài khóa. Số làm tròn, có thể lệch vài phần mười so với các lần CBO điều chỉnh. Nguồn: CBO.'}),
+ debt:F({title:'Nợ công chúng nắm giữ (% GDP)',x:Y,bands:BANDS,unit:'% GDP',dec:0,h:190,yMin:60,yMax:110,
+  series:[{name:'Nợ/GDP',col:'#1e2235',data:[76,77,79,99,97,97,97,98,99,100]}],
+  note:'Cuối năm tài khóa, làm tròn. Nguồn: CBO.'}),
+ fed:F({title:'Lãi Fed (cận trên, cuối năm) và lạm phát CPI (so cùng kỳ)',x:Y,bands:BANDS,unit:'%',dec:2,h:210,yMin:0,yMax:8,
+  series:[{name:'Lãi Fed',col:'#1e2235',data:[1.5,2.5,1.75,0.25,0.25,4.5,5.5,4.5,3.75,4.25]},{name:'Lạm phát CPI',col:'#c8371e',data:[2.1,1.9,2.3,1.4,7.0,6.5,3.4,2.9,2.7,3.7]}],
+  note:'Lạm phát lấy tháng 12, riêng 2025 và 2026 lấy tháng 11. Lãi Fed 2026 sau cuộc họp 9/12. Nguồn: Fed, Cục Thống kê Lao động Mỹ.'}),
+ gold:F({title:'Giá vàng (USD/ounce)',x:['2017','2018','2019','2020','2021','2022','2023','2024','10/2025'],unit:'USD',dec:0,h:200,
+  bands:[{from:'2017',to:'2020',label:'Trump 1',col:'#c8371e'},{from:'2021',to:'2024',label:'Biden',col:'#3d6fb6'}],
+  series:[{name:'Giá vàng',col:'#e2a72e',data:[1303,1282,1517,1888,1829,1824,2063,2625,4000]}],
+  note:'Giá cuối năm, làm tròn. Điểm cuối là mốc vượt 4.000 USD lần đầu tiên vào tháng 10/2025.'}),
+ trade:F({title:'Thâm hụt thương mại hàng hóa và dịch vụ của Mỹ (tỷ USD)',type:'bar',x:Y.slice(0,8),unit:'tỷ USD',dec:0,h:190,
+  bands:[{from:'2017',to:'2020',label:'Trump 1',col:'#c8371e'},{from:'2021',to:'2024',label:'Biden',col:'#3d6fb6'}],
+  series:[{name:'Thâm hụt thương mại',col:'#3d6fb6',data:[552,627,577,682,859,951,785,918]}],
+  note:'Làm tròn theo số liệu công bố gần nhất, các năm cũ có thể đã được điều chỉnh vài tỷ USD. Nguồn: Cục Thống kê Mỹ.'})
+};
 Object.assign(window.GUIDE=window.GUIDE||{},{
 '8.1':{
  lead:'Thuế quan là trụ cột trong playbook kinh tế của ông Trump ở cả hai nhiệm kỳ. Nhiệm kỳ 1 nhắm vào thép, nhôm và hàng Trung Quốc. Nhiệm kỳ 2 áp lên gần như mọi đối tác, bị Tòa án Tối cao chặn một phần, rồi được dựng lại bằng các luật khác. Câu hỏi xuyên suốt: tiền thuế đó rốt cuộc ai trả.',
@@ -24,6 +49,7 @@ Object.assign(window.GUIDE=window.GUIDE||{},{
 <li><b>24/2/2026</b>Thuế tạm thời 10% toàn cầu theo Mục 122, tối đa 150 ngày.</li>
 <li><b>24/7/2026</b>Mục 122 hết hạn. Thay bằng thuế Mục 301 mức 10% hoặc 12,5% lên 60 đối tác, chiếm khoảng 99% hàng nhập. Đã có vụ kiện về các mức thuế mới này.</li>
 </ul>
+${CH8.tariffRev}
 <p>Theo Yale Budget Lab, trước phán quyết mức thuế bình quân là 16,9%, cao nhất kể từ thập niên 1940. Penn Wharton đo được mức thực tế 7,1% vào tháng 8/2026. Hai con số khác nhau vì một bên tính theo thuế suất công bố, một bên chia số thuế thật sự thu được cho giá trị hàng nhập.</p>`},
   {id:'hoan',kick:'Đọc con số',h:'Khi tòa hủy thuế, tiền chảy ngược',html:`<p>Khoảng 166 tỷ USD thuế IEEPA đã thu phải được hoàn lại, cộng lãi. Đến đầu tháng 10/2026, Hải quan đã duyệt hoàn khoảng 126 tỷ (Penn Wharton). Vì vậy thu thuế quan của năm tài khóa 2026 lại <b>thấp hơn</b> năm 2025 khoảng 11%, dù thuế suất vẫn cao hơn nhiều so với 2024.</p>
 <div class="callout red">Tiền hoàn về tay nhà nhập khẩu. Người tiêu dùng đã trả giá cao hơn trong năm 2025 thì không được hoàn. Thử bấm nút tòa án trên sa bàn để thấy dòng tiền đỏ chảy ngược.</div>`},
@@ -51,6 +77,7 @@ Object.assign(window.GUIDE=window.GUIDE||{},{
 <li><b>TK 2025</b>Thâm hụt 1.800 tỷ USD (5,8% GDP).</li>
 <li><b>TK 2026</b>Thâm hụt 2.000 tỷ USD (6,2% GDP). Thu thuế quan giảm 11% vì hoàn thuế, chi trả lãi tăng 115 tỷ USD (11%), là khoản chi lớn thứ hai sau An sinh xã hội.</li>
 </ul>
+${CH8.deficit}${CH8.debt}
 <div class="callout red">Trên sa bàn, nhìn vào dòng "Trả lãi". Khi lợi suất cao hơn lãi của khoản nợ cũ, mỗi năm nợ cũ đáo hạn được vay lại đắt hơn, nên chi trả lãi tăng ngay cả khi không cắt thêm đồng thuế nào.</div>`},
   {id:'nguon',kick:'Nguồn',h:'Nguồn tham khảo',html:src([['CBO: Triển vọng ngân sách và kinh tế 2026–2036','https://www.cbo.gov/publication/61882'],['American Action Forum: thâm hụt năm tài khóa 2026 đạt 2.000 tỷ USD','https://www.americanactionforum.org/insight/cbo-fy-2026-budget-deficit-totaled-2-trillion/'],['Tax Foundation: thâm hụt cao hơn, thu thuế quan thấp hơn','https://taxfoundation.org/blog/cbo-baseline-deficits-tariff-revenue/']])}
  ],
@@ -75,6 +102,7 @@ Object.assign(window.GUIDE=window.GUIDE||{},{
 <li><b>22/5/2026</b>Kevin Warsh tuyên thệ làm Chủ tịch.</li>
 <li><b>9/12/2026</b>Fed tăng lãi 0,25 điểm lên 4,00–4,25%, biểu quyết nhất trí, và báo hiệu có thể tăng tiếp năm 2027. Tổng thống phản đối gay gắt.</li>
 </ul>
+${CH8.fed}
 <div class="callout teal"><b>Ý chính:</b> đổi Chủ tịch không đổi được lãi suất ngay. Lãi do 12 người biểu quyết, và thị trường trái phiếu theo dõi xem họ có còn bảo vệ mục tiêu 2% hay không.</div>`},
   {id:'co-che',kick:'Cơ chế',h:'Vì sao ép Fed có thể phản tác dụng',html:`<ol class="steps">
 <li><b>Fed chỉ quyết lãi ngắn hạn.</b> Lãi vay mua nhà 30 năm, vay doanh nghiệp dài hạn đi theo lợi suất trái phiếu 10 năm.</li>
@@ -99,7 +127,7 @@ Object.assign(window.GUIDE=window.GUIDE||{},{
 <li><b>Số USD đó quay về Mỹ</b> dưới dạng mua trái phiếu, cổ phiếu, bất động sản. Đó là lý do Mỹ vay rẻ.</li>
 <li><b>Muốn thâm hụt thương mại nhỏ lại</b> thì dòng vốn vào cũng phải nhỏ lại. Bớt người mua trái phiếu thì lợi suất phải cao hơn.</li>
 <li><b>Đường chữ J:</b> khi USD vừa yếu đi, hàng nhập đắt lên ngay nhưng khối lượng mua bán thay đổi chậm. Thâm hụt thương mại tạm thời xấu hơn trước khi cải thiện.</li>
-</ol>`},
+</ol>${CH8.trade}${CH8.gold}`},
   {id:'2025',kick:'Chuyện có thật',h:'Tháng 4/2025: khi mọi thứ của Mỹ cùng giảm',html:`<p>Sau "Ngày Giải phóng" 2/4/2025, có những ngày cổ phiếu Mỹ, trái phiếu Mỹ và USD cùng bị bán. Bình thường khi sợ hãi, tiền chạy vào trái phiếu Mỹ và USD. Lần này nhà đầu tư lo chính về chính sách Mỹ, nên tìm chỗ trú khác như vàng, franc Thụy Sĩ, euro. Tổng thống hoãn phần lớn thuế "đối ứng" một tuần sau đó.</p>
 <p>Cũng năm 2025, dự luật thuế của Hạ viện có điều khoản Mục 899 cho phép đánh thuế cao hơn lên nhà đầu tư từ các nước bị coi là có thuế "phân biệt đối xử". Điều khoản bị bỏ trước khi luật được ký, sau thỏa thuận với nhóm G7.</p>
 <div class="callout red">Thử trên sa bàn: bật cả "bán tháo" và "đánh phí". USD giảm và lợi suất tăng cùng lúc, đúng kiểu tháng 4/2025.</div>`},
@@ -113,7 +141,7 @@ Object.assign(window.GUIDE=window.GUIDE||{},{
  lead:'Nhiệm kỳ của ông Trump kết thúc ngày 20/1/2029. Từ điểm xuất phát tháng 12/2026, sa bàn này ghép ba lực của các bài trước, thuế quan, ngân sách và sức ép lên Fed, rồi cho bạn chạy bốn kịch bản đến hết nhiệm kỳ. Đây là công cụ để hiểu, không phải dự báo.',
  stats:[['3,7%','Lạm phát CPI tháng 11/2026'],['~4%','Tỷ lệ thất nghiệp cuối 2026'],['4,00–4,25%','Lãi Fed sau cuộc họp 9/12/2026'],['25 tháng','Từ 12/2026 đến hết nhiệm kỳ, 20/1/2029']],
  sections:[
-  {id:'xuat-phat',kick:'Điểm xuất phát',h:'Nền kinh tế Mỹ tháng 12/2026',html:`<p>Lạm phát còn cao (3,7%), thị trường lao động nguội dần (thất nghiệp quanh 4%, tháng 11 mất 6.000 việc làm). Fed vừa tăng lãi và dự báo của chính Fed cho thấy có thể tăng thêm năm 2027. Thuế quan thực tế khoảng 7%, thấp hơn đỉnh 2025 nhưng vẫn gấp ba mức 2024. Thâm hụt 6,2% GDP, nợ khoảng 100% GDP.</p>`},
+  {id:'xuat-phat',kick:'Điểm xuất phát',h:'Nền kinh tế Mỹ tháng 12/2026',html:`<p>Lạm phát còn cao (3,7%), thị trường lao động nguội dần (thất nghiệp quanh 4%, tháng 11 mất 6.000 việc làm). Fed vừa tăng lãi và dự báo của chính Fed cho thấy có thể tăng thêm năm 2027. Thuế quan thực tế khoảng 7%, thấp hơn đỉnh 2025 nhưng vẫn gấp ba mức 2024. Thâm hụt 6,2% GDP, nợ khoảng 100% GDP.</p>${CH8.fed}${CH8.deficit}`},
   {id:'moc',kick:'Lịch',h:'Những mốc đã biết đến 1/2029',html:`<ul class="tl">
 <li><b>2027</b>Tòa Thương mại Quốc tế xét các vụ kiện về thuế Mục 301 và 122. Thời hạn sớm nhất để kiện đòi hoàn một số khoản thuế IEEPA là 4/2/2027.</li>
 <li><b>2027</b>Quốc hội làm ngân sách tài khóa 2028.</li>
