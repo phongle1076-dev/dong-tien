@@ -8,6 +8,8 @@ L=[
 ]
 scripts='''<script src="https://cdn.jsdelivr.net/npm/three@0.147.0/build/three.min.js" integrity="sha384-vV17nr/rMaJqmeZkFUzXLpHdQ+ME5QHKdydaqqN+3Ga39RJlNrTatJxHwGV4ml2C" crossorigin="anonymous"></script>
 <script src="https://cdn.jsdelivr.net/npm/three@0.147.0/examples/js/controls/OrbitControls.js" integrity="sha384-I0DMsfimAPIqWT8lF+oA997gRgdUi3jhidoTq3fN0zmn35smXZukD01FLnsPRU9i" crossorigin="anonymous"></script>'''
+import time
+VER=time.strftime('%Y%m%d%H%M')
 for f,t,d in L:
     html=f'''<!DOCTYPE html>
 <html lang="vi">
@@ -18,14 +20,14 @@ for f,t,d in L:
 <meta name="description" content="{d}">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;700;800&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="../assets/engine.css">
+<link rel="stylesheet" href="../assets/engine.css?v={VER}">
 </head>
 <body>
 <p style="padding:24px">Đang tải bài học…</p>
 {scripts}
-<script src="../assets/engine.js"></script>
-<script src="../assets/guides.js"></script>
-<script src="../assets/lessons/{f}.js"></script>
+<script src="../assets/engine.js?v={VER}"></script>
+<script src="../assets/guides.js?v={VER}"></script>
+<script src="../assets/lessons/{f}.js?v={VER}"></script>
 </body>
 </html>
 '''
