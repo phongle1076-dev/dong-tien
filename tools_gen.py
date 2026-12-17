@@ -18,7 +18,12 @@ L=[
  ('1-1','Tiền là gì','Bài học tương tác 3D: tờ 100 nghìn trong ví thực ra là gì. Gạt tốc độ in tiền, xem lạm phát và niềm tin, rồi lấy lại niềm tin như Việt Nam năm 1989.'),
  ('1-2','Ai tạo ra tiền','Bài học tương tác 3D: ai tạo ra tiền. Ngân hàng tạo tiền gửi khi cho vay, trả nợ thì tiền biến mất, vốn và hạn mức tín dụng là giới hạn.'),
  ('1-3','Lương đi đâu','Bài học tương tác 3D: lương của tôi đi đâu sau khi tiêu. Số nhân chi tiêu, ba chỗ rò và nghịch lý tiết kiệm.'),
- ('1-4','Nợ và tài sản','Bài học tương tác 3D: vì sao nợ của người này là tài sản của người kia. Cho giá nhà giảm và xem mất mát lan qua bảng cân đối.')
+ ('1-4','Nợ và tài sản','Bài học tương tác 3D: vì sao nợ của người này là tài sản của người kia. Cho giá nhà giảm và xem mất mát lan qua bảng cân đối.'),
+ ('2-1','GDP và túi tiền','GDP thực, danh nghĩa, mỗi người và phần chia cho lương.'),
+ ('2-2','Giá bát phở','Tách giá phở thành thịt, gas, mặt bằng, lương để thấy lạm phát đến từ đâu.'),
+ ('2-3','Đường cong Phillips','Thất nghiệp và lạm phát kéo co, kỳ vọng làm đường cong dịch lên.'),
+ ('2-4','Chu kỳ kinh tế','Nợ tích lại lúc bùng nổ và kéo kinh tế xuống lúc suy thoái.'),
+ ('2-5','USD mạnh','DXY, tỷ giá USD/VND, dự trữ ngoại hối và hàng nhập.')
 ]
 scripts='''<script src="https://cdn.jsdelivr.net/npm/three@0.147.0/build/three.min.js" integrity="sha384-vV17nr/rMaJqmeZkFUzXLpHdQ+ME5QHKdydaqqN+3Ga39RJlNrTatJxHwGV4ml2C" crossorigin="anonymous"></script>
 <script src="https://cdn.jsdelivr.net/npm/three@0.147.0/examples/js/controls/OrbitControls.js" integrity="sha384-I0DMsfimAPIqWT8lF+oA997gRgdUi3jhidoTq3fN0zmn35smXZukD01FLnsPRU9i" crossorigin="anonymous"></script>'''
