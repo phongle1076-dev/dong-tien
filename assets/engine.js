@@ -14,7 +14,7 @@ const CH=[
  ['Đọc báo cáo tài chính',['Quán cà phê kiếm lời thế nào?','Công ty sở hữu gì và nợ ai?','Vì sao có lãi mà vẫn phá sản?','Lãi suất tăng thì công ty nào khổ nhất?']],
  ['Cổ phiếu, trái phiếu, vàng, bạc',['Giá cổ phiếu đến từ đâu?','Vì sao lãi suất tăng thì trái phiếu giảm giá?','Vì sao người ta chạy về vàng khi sợ?','Đường cong lợi suất đảo ngược báo hiệu gì?','Vì sao không bỏ hết trứng vào một giỏ?']]
 ];
-const LIVE=['3.2','4.1','4.2','4.3','4.4'];
+const LIVE=['3.1','3.2','3.3','3.4','3.5','4.1','4.2','4.3','4.4'];
 const isDone=id=>{try{return localStorage.getItem('fin-'+id)==='1'}catch(e){return false}};
 
 /* ---------- ui helpers for lesson configs ---------- */

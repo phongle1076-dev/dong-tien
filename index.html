@@ -55,7 +55,7 @@ footer{font-size:14px;color:var(--mute)}
    <h1>Dòng tiền vận hành thế nào</h1>
    <p class="lead">Một khóa học tài chính mà bạn tự tay vận hành. Gạt lãi suất, bật in tiền, tăng thuế, rồi xem tiền chảy giữa Fed, ngân hàng, hộ gia đình, doanh nghiệp và thị trường. Sau đó cố tình làm hỏng để thấy điều gì giữ cho hệ thống đứng vững.</p>
    <a class="cta" href="bai/3-2.html">Mở sa bàn 3D</a> <a class="cta" style="background:transparent;border:1.5px solid #ece8e2;margin-left:8px" href="huong-dan.html">Hướng dẫn khóa học</a>
-   <div class="prog" id="prog">7 chương · 31 bài · 5 bài đã mở</div>
+   <div class="prog" id="prog">7 chương · 31 bài · 9 bài đã mở</div>
   </div>
   <svg viewBox="0 0 560 360" role="img" aria-label="Sơ đồ tiền chảy giữa Fed, ngân hàng, hộ gia đình, doanh nghiệp và thị trường" id="hs"></svg>
  </div>
@@ -92,10 +92,10 @@ const CH=[
  ['Đọc báo cáo tài chính doanh nghiệp',['Một quán cà phê kiếm lời thế nào?','Công ty sở hữu gì và nợ ai?','Vì sao công ty có lãi mà vẫn phá sản?','Lãi suất tăng thì công ty nào khổ nhất?']],
  ['Đầu tư: cổ phiếu, trái phiếu, vàng, bạc',['Giá một cổ phiếu đến từ đâu?','Vì sao lãi suất tăng thì giá trái phiếu giảm?','Vì sao người ta chạy về vàng khi sợ hãi?','Đường cong lợi suất đảo ngược báo hiệu điều gì?','Vì sao không bỏ hết trứng vào một giỏ?']]
 ];
-const LIVE={'3.2':'bai/3-2.html','4.1':'bai/4-1.html','4.2':'bai/4-2.html','4.3':'bai/4-3.html','4.4':'bai/4-4.html'};
+const LIVE={'3.1':'bai/3-1.html','3.2':'bai/3-2.html','3.3':'bai/3-3.html','3.4':'bai/3-4.html','3.5':'bai/3-5.html','4.1':'bai/4-1.html','4.2':'bai/4-2.html','4.3':'bai/4-3.html','4.4':'bai/4-4.html'};
 const isDone=k=>{try{return localStorage.getItem('fin-'+k)==='1'}catch(e){return false}};
 document.getElementById('chs').innerHTML=CH.map(([t,ls],ci)=>`<div class="ch"><h3>Chương ${ci+1}. ${t}</h3><ol>${ls.map((l,li)=>{const k=`${ci+1}.${li+1}`,u=LIVE[k];return u?`<li class="on"><span>${k}</span><a href="${u}">${l}</a><em class="tag">${isDone(k)?'Đã xong':'Mở'}</em></li>`:`<li><span>${k}</span>${l}<em class="tag" style="color:var(--mute);font-weight:400">Sắp có</em></li>`}).join('')}</ol></div>`).join('');
-{const n=Object.keys(LIVE).filter(isDone).length;if(n)document.getElementById('prog').textContent=`7 chương · 31 bài · 5 bài đã mở · bạn đã xong ${n}`}
+{const n=Object.keys(LIVE).filter(isDone).length;if(n)document.getElementById('prog').textContent=`7 chương · 31 bài · 9 bài đã mở · bạn đã xong ${n}`}
 
 /* hero diagram */
 const NS='http://www.w3.org/2000/svg',s=document.getElementById('hs');

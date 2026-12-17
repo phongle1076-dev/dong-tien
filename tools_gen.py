@@ -1,6 +1,10 @@
 # Sinh các trang bài học trong bai/ từ assets/lessons/*.js
 L=[
+ ('3-1','Fed là ai','Bài học tương tác 3D: Fed thực sự là ai. Nhiệm vụ kép, niềm tin vào mục tiêu 2%, áp lực chính trị và liều thuốc Volcker.'),
  ('3-2','Fed tăng lãi suất','Bài học tương tác 3D: khi Fed tăng lãi suất, tiền chạy đi đâu. Gạt lãi suất, xem tiền chảy giữa Fed, ngân hàng, hộ gia đình, doanh nghiệp và các thị trường, rồi cố tình làm sụp một ngân hàng.'),
+ ('3-3','QE','Bài học tương tác 3D: QE, Fed "in tiền" như thế nào. Fed mua trái phiếu bằng dự trữ mới, lợi suất giảm, giá tài sản tăng, và mặt trái lạm phát.'),
+ ('3-4','QT','Bài học tương tác 3D: QT, khi Fed rút bớt tiền. Xem RRP cạn dần, dự trữ ngân hàng giảm và thị trường repo co giật.'),
+ ('3-5','Rút tiền ồ ạt','Bài học tương tác 3D: khi mọi người đổ xô rút tiền, ai cứu ngân hàng. Dựng lại tuần lễ SVB sụp năm 2023 với bảo hiểm tiền gửi và Fed.'),
  ('4-1','Thuế đi đâu','Bài học tương tác 3D: thuế bạn nộp đi đâu. Gạt thuế suất và chi tiêu công, xem tiền chảy vào Kho bạc rồi ra lại nền kinh tế, cố tình tăng thuế giữa suy thoái.'),
  ('4-2','Thâm hụt ngân sách','Bài học tương tác 3D: chính phủ chi nhiều hơn thu thì lấy tiền ở đâu. Gạt thâm hụt, xem ai mua trái phiếu chính phủ, cố tình gây khủng hoảng trái phiếu kiểu Anh năm 2022.'),
  ('4-3','Trần nợ công','Bài học tương tác 3D: Mỹ có thể vỡ nợ không. Xem tài khoản Kho bạc cạn dần khi đụng trần nợ, dùng biện pháp phi thường, rồi nâng trần.'),
@@ -27,6 +31,7 @@ for f,t,d in L:
 {scripts}
 <script src="../assets/engine.js?v={VER}"></script>
 <script src="../assets/guides.js?v={VER}"></script>
+<script src="../assets/guides3.js?v={VER}"></script>
 <script src="../assets/lessons/{f}.js?v={VER}"></script>
 </body>
 </html>
