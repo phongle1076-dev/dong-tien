@@ -1,14 +1,14 @@
 {
 const {nf,pct,clamp,brow,plot}=Engine.ui;
-const USTAR=4.2,RS=0.75;
-function core(S){
+const RS=0.75;let USTAR=4.2;
+function core(S){USTAR=S.ust;
   const forced=S.press&&!S.indep;
   const cred=clamp(1-(forced?0.45:0)-Math.max(0,S.pe-2.5)*0.15+(S.indep?0.08:0),0.05,1);
   const neutral=RS+S.pe,gap=S.r-neutral;
   const tp=0.4+1.6*(1-cred)+0.3*Math.max(0,S.pe-2.5);
   const yT=0.5*S.r+0.5*neutral+tp;
   const taylor=RS+S.pi+0.5*(S.pi-2)+0.5*(USTAR-S.u);
-  return {forced,cred,neutral,gap,tp,yT,taylor,mort:S.y+1.8,tarC:S.tsh*1.4};
+  return {forced,cred,neutral,gap,tp,yT,taylor,mort:S.y+1.8,tarC:S.tsh*S.tsz};
 }
 const MON=['T1','T2','T3','T4','T5','T6','T7','T8','T9','T10','T11','T12'];
 Engine.run({
@@ -33,13 +33,13 @@ Engine.run({
   {id:'fh',a:'firm',b:'hh',m2:[480,580],m3:[0,14],l:'Lương',t:'Doanh nghiệp → Hộ gia đình: lương, việc làm',d:'Bán chạy thì tuyển thêm. Lạm phát kỳ vọng cao thì công nhân đòi tăng lương theo.'}
  ],
  main:{k:'tr',label:'Lãi suất Fed muốn đặt',min:0,max:8,step:0.25,presets:[1.75,3.5,4.25,5.5],fmt:v=>pct(v,v%1?2:0),
-  show:S=>pct(S.r,2),set:(S,v)=>{S.tr=v;S.r=core(S).forced?Math.min(v,2.5):v},note:(S,c)=>c.forced&&S.tr>2.5?'bị ép giữ ở 2,5%':c.gap>0.75?'đang hãm':c.gap<-0.75?'đang đạp ga':'gần trung tính'},
- fresh:()=>({tr:4.25,r:4.25,pi:3.7,pe:3.0,u:4.0,y:4.6,y0:4.6,tsh:0,press:false,indep:false,look:false,tarf:false,backfire:false,anch:0,good:0}),
+  show:S=>pct(S.r,2),set:(S,v)=>{S.tr=v;S.r=core(S).forced?Math.min(v,S.prs):v},note:(S,c)=>c.forced&&S.tr>S.prs?'bị ép giữ ở '+pct(S.prs,2):c.gap>0.75?'đang hãm':c.gap<-0.75?'đang đạp ga':'gần trung tính'},
+ fresh:()=>({ust:4.2,tsz:1.4,prs:2.5,tr:4.25,r:4.25,pi:3.7,pe:3.0,u:4.0,y:4.6,y0:4.6,tsh:0,press:false,indep:false,look:false,tarf:false,backfire:false,anch:0,good:0}),
  calc:core,
  flows(S,c){const k=v=>clamp(v,0,1);return {wf:S.press?(c.forced?0.95:0.55):0,fb:k(S.r/8+0.1),fy:k(0.3+c.cred/2),yb:k(S.y/8),bh:k(1.1-c.mort/10),hf:k(0.55-c.gap/10),fh:k(0.85*(1-(S.u-3.5)/8))}},
  step(S){
   let c=core(S);
-  S.r=c.forced?Math.min(S.tr,2.5):S.tr;
+  S.r=c.forced?Math.min(S.tr,S.prs):S.tr;
   if(S.tsh>0)S.tsh=Math.max(0,S.tsh-1/14);
   const piT=S.pe+0.4*(USTAR-S.u)+c.tarC;
   S.pi+=(piT-S.pi)*0.3;
@@ -49,20 +49,21 @@ Engine.run({
   c=core(S);
   S.u+=(USTAR+0.4*clamp(c.gap,-4,8)-S.u)/8;S.u=clamp(S.u,3.2,12);
   S.y+=(c.yT-S.y)/3;
-  if(c.forced&&S.r<=2.5&&S.y>S.y0+0.2)S.backfire=true;
+  if(c.forced&&S.r<=2.75&&S.y>S.y0+0.2)S.backfire=true;
   S.anch=S.tarf&&S.tsh>0.2&&S.pe<3.2?S.anch+1:S.anch;
   S.good=S.pi<2.8&&S.u<5?S.good+1:0;
  },
  check(S){if(S.backfire)S.tasks[0]=1;if(S.anch>=8)S.tasks[1]=1;if(S.good>=3)S.tasks[2]=1},
- actions:{press:S=>{S.press=!S.press;if(S.press)S.indep=false;S.r=core(S).forced?Math.min(S.tr,2.5):S.tr},
+ actions:{press:S=>{S.press=!S.press;if(S.press)S.indep=false;S.r=core(S).forced?Math.min(S.tr,S.prs):S.tr},
   indep:S=>{S.indep=!S.indep;if(S.indep)S.r=S.tr},
   tarf:S=>{S.tarf=true;S.tsh=1;S.play=true}},
+ sliders:[{k:'prs',label:'Mức lãi Nhà Trắng đòi',min:0,max:4,step:0.25,fmt:v=>pct(v,2)},{k:'tsz',label:'Cú sốc thuế quan đẩy lạm phát thêm',min:0,max:3,step:0.1,fmt:v=>nf(v,1)+' điểm'},{k:'ust',label:'Thất nghiệp tự nhiên',min:3.5,max:5.5,step:0.1,fmt:v=>pct(v,1)}],
  breaks:[{act:'press',label:'Nhà Trắng ép Fed hạ lãi, Fed nghe theo'},{act:'tarf',label:'Đợt thuế quan mới đẩy giá hàng lên'}],
  fuses:[{act:'indep',label:'Fed giữ độc lập (Thượng viện, tòa án bảo vệ)'},{act:'look',label:'Fed nói rõ: thuế quan chỉ đẩy giá một lần'}],
  flIntro:'Fed chỉ quyết lãi ngắn hạn. Lãi vay mua nhà, vay doanh nghiệp dài hạn đi theo <b>lợi suất trái phiếu 10 năm</b>, do thị trường quyết. Bồn cạnh Fed là niềm tin của thị trường rằng Fed sẽ giữ lạm phát quanh 2%. Mỗi bước là một tháng, bắt đầu từ 12/2026.',
  overview:`<p>Ông Trump công khai muốn lãi suất thấp ở cả hai nhiệm kỳ. Năm 2018 ông chỉ trích Chủ tịch Jerome Powell, người do chính ông chọn, vì tăng lãi. Năm 2019 Fed hạ lãi ba lần. Ở nhiệm kỳ 2, ông gây sức ép mạnh hơn: chỉ trích Powell, tìm cách cho thống đốc Lisa Cook thôi việc (8/2025), rồi đưa Kevin Warsh lên làm Chủ tịch (tuyên thệ 22/5/2026).</p>
   <p>Nhưng ngày 9/12/2026, Fed dưới thời Warsh vẫn <b>tăng</b> lãi lên 4,00–4,25% vì lạm phát còn 3,7%. Sa bàn bắt đầu từ đó. Thử nghe theo Nhà Trắng và xem lãi vay mua nhà đi đâu.</p>`,
- tasks:['Bật sức ép và để Fed nghe theo (lãi về 2,5%). Chờ đến khi lợi suất 10 năm cao hơn lúc đầu: hạ lãi mà vay mua nhà lại đắt hơn.','Tung đợt thuế quan mới nhưng giữ lạm phát kỳ vọng dưới 3,2% suốt 8 tháng có cú sốc.','Đưa lạm phát về dưới 2,8% với thất nghiệp dưới 5%, giữ 3 tháng liền.'],
+ tasks:['Bật sức ép và để Fed nghe theo (lãi về mức Nhà Trắng đòi, từ 2,75% trở xuống). Chờ đến khi lợi suất 10 năm cao hơn lúc đầu: hạ lãi mà vay mua nhà lại đắt hơn.','Tung đợt thuế quan mới nhưng giữ lạm phát kỳ vọng dưới 3,2% suốt 8 tháng có cú sốc.','Đưa lạm phát về dưới 2,8% với thất nghiệp dưới 5%, giữ 3 tháng liền.'],
  story(S,c){
   if(c.forced&&S.y>S.y0)return `<b>Phản tác dụng.</b> Lãi Fed bị ép về ${pct(S.r,2)}, nhưng thị trường mất niềm tin (${nf(c.cred*100,0)}%), đòi phần bù rủi ro cao hơn. Lợi suất 10 năm ${pct(S.y,2)}, lãi vay nhà khoảng ${pct(c.mort,1)}.`;
   if(c.forced)return `<b>Fed đang nghe theo.</b> Lãi ngắn hạn ${pct(S.r,2)}. Lạm phát kỳ vọng bắt đầu trôi: ${pct(S.pe,1)}. Phần bù rủi ro trên trái phiếu ${pct(c.tp,2)}.`;

@@ -8,7 +8,7 @@ const SC={
  calm:{name:'Hạ nhiệt: thỏa thuận và siết ngân sách',t:4,taxx:0,press:false,fix:true,retal:false}
 };
 const plT=t=>0.09*Math.max(0,t-2.3);
-function start(S,k){const o=SC[k];
+function start(S,k){const o=SC[k];for(const [kk,v] of [['oil',0],['ai',0],['prs',2.5],['spd',8]])if(S[kk]==null)S[kk]=v;
   Object.assign(S,{m:0,hist:[],t:o.t,taxx:o.taxx,press:o.press,fix:o.fix,retal:o.retal,rec:false,bond:false,indep:false,
    r:4.125,piU:3.45,pi:3.7,pe:3.0,u:4.0,y:4.6,ay:3.3,debt:100,pl:plT(7)-0.15,tarInf:0.25,end:false,play:true,sk:k,
    base:false,esc:false,pre:false,calm:false,r0:4.125,y0:4.6});S[k]=true}
@@ -21,7 +21,7 @@ function core(S){
   const def=3.5+S.taxx-tarRev+int-(S.fix?1.5:0)+(S.rec?2:0)+0.5*Math.max(0,S.u-4.2);
   const tp=0.4+1.6*(1-cred)+0.3*Math.max(0,S.pe-2.5)+0.05*Math.max(0,def-5)+(S.bond?1.2:0)-(S.fix?0.3:0)-(S.rec?0.5:0);
   const yT=0.5*S.r+0.5*(0.75+S.pe)+tp;
-  const g=1.8+S.pi-0.5*(S.u-4.2)-(S.rec?2:0);
+  const g=1.8+S.ai+S.pi-0.5*(S.u-4.2)-(S.rec?2:0);
   return {forced,cred,tay,tarRev,int,def,tp,yT,g,hh:S.pl*1350};
 }
 Engine.run({
@@ -49,7 +49,7 @@ Engine.run({
  ],
  main:{k:'t',label:'Thuế quan bình quân thực tế',min:0,max:25,step:0.5,presets:[2.3,7,12,17],fmt:v=>pct(v,v%1?1:0),
   show:S=>pct(S.t,1),set:(S,v)=>{S.t=v},note:S=>S.t<3?'về mức 2024':S.t<9?'quanh mức hiện nay':S.t<14?'cao hơn hiện nay':'leo thang'},
- sliders:[{k:'taxx',label:'Cắt thuế, tăng chi thêm (% GDP)',min:0,max:2,step:0.1,fmt:v=>nf(v,1)+'%'}],
+ sliders:[{k:'taxx',label:'Cắt thuế, tăng chi thêm (% GDP)',min:0,max:2,step:0.1,fmt:v=>nf(v,1)+'%'},{k:'oil',label:'Giá dầu thay đổi',min:-30,max:60,step:5,fmt:v=>(v>0?'+':'')+v+'%'},{k:'ai',label:'Năng suất tăng thêm nhờ AI (điểm %/năm)',min:0,max:1.5,step:0.1,fmt:v=>nf(v,1)},{k:'prs',label:'Mức lãi Fed bị ép về (khi nghe theo)',min:1,max:4,step:0.25,fmt:v=>pct(v,2)},{k:'spd',label:'Thời gian thuế quan vào giá bán lẻ',min:2,max:18,step:1,fmt:v=>v+' tháng'}],
  scen:[{act:'base',label:SC.base.name},{act:'esc',label:SC.esc.name},{act:'pre',label:SC.pre.name},{act:'calm',label:SC.calm.name}],
  scenTitle:'Chọn kịch bản (chạy lại từ 12/2026)',
  scenNote:'Đây là mô hình để học cách các lực kéo nhau, không phải dự báo. Vẫn có thể kéo thanh trượt hoặc bật nút trong lúc chạy.',
@@ -59,10 +59,10 @@ Engine.run({
  step(S){
   if(S.end){S.m--;S.play=false;return}
   let c=core(S);
-  const pl0=S.pl;S.pl+=(plT(S.t)-S.pl)/8;S.tarInf=(S.pl-pl0)*12;
-  S.r+=((c.forced?2.5:clamp(c.tay,0,8))-S.r)*(c.forced?0.2:0.08);
-  S.piU+=(S.pe+0.4*(4.2-S.u)+S.taxx*0.25-S.piU)*0.15;
-  S.pi=S.piU+S.tarInf;
+  const pl0=S.pl;S.pl+=(plT(S.t)-S.pl)/S.spd;S.tarInf=(S.pl-pl0)*12;
+  S.r+=((c.forced?S.prs:clamp(c.tay,0,8))-S.r)*(c.forced?0.2:0.08);
+  S.piU+=(S.pe+0.4*(4.2-S.u)+S.taxx*0.25-0.3*S.ai-S.piU)*0.15;
+  S.pi=S.piU+S.tarInf+0.03*S.oil;
   S.pe+=(S.pi-S.pe)*(0.02+0.12*(1-c.cred))+(c.cred>0.7?(2.3-S.pe)*0.015:0);
   S.u+=(4.2+0.4*clamp(S.r-(0.75+S.pe),-4,8)+0.02*(S.t-2.3)*(S.retal?1.6:1)+(S.rec?2.5:0)-S.taxx*0.3-S.u)/10;
   S.u=clamp(S.u,3.2,12);

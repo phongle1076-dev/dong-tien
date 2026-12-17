@@ -110,6 +110,13 @@ function shell(L,G){
    <div class="rng"><input type="range" id="r" min="${L.main.min}" max="${L.main.max}" step="${L.main.step}" aria-label="${L.main.label}"><small id="rNote"></small></div>
    <div class="row">${L.main.presets.map(p=>`<button class="chip" data-p="${p}">${L.main.fmt(p)}</button>`).join('')}</div>
    <button class="chip on" id="play">❚❚</button>
+   <div class="tw"><button class="chip" id="tBtn" aria-expanded="false" aria-controls="tset" title="Cài đặt thời gian">⏱ <span id="tSp">1×</span></button>
+    <div class="tset" id="tset" role="dialog" aria-label="Cài đặt thời gian" hidden>
+     <h4>Tốc độ</h4><div class="row" id="tSpeed">${[0.25,0.5,1,2,4].map(v=>`<button class="chip" data-sp="${v}">${String(v).replace('.',',')}×</button>`).join('')}</div>
+     <h4>Đi từng bước</h4><div class="row"><button class="chip" data-st="1">+1 ${L.unit||'tháng'}</button><button class="chip" data-st="6">+6</button><button class="chip" data-st="12">+12</button></div>
+     <h4>Tự dừng sau</h4><div class="row" id="tStop">${[0,6,12,24].map(v=>`<button class="chip" data-so="${v}">${v?v+' '+(L.unit||'tháng'):'Không'}</button>`).join('')}</div>
+     <p class="note" id="tNote"></p>
+    </div></div>
    <div class="month">${L.monthLabel?'Thời điểm':'Tháng'}<b id="mon">0</b></div>
   </div>
  </section>
@@ -306,7 +313,7 @@ function run(L){
     return `<h2>Dòng tiền</h2><p>${L.flIntro}</p>
      <div class="status" data-live="story">${L.story(S,C)}</div>
      <div class="cbox"><h3>Diễn biến theo ${L.unit||'tháng'}</h3><svg id="chart" role="img" aria-label="Biểu đồ diễn biến theo tháng"></svg></div>
-     ${sl?`<div class="box plain"><h3>Công tắc khác</h3>${sl}</div>`:''}
+     ${sl?`<div class="box plain"><h3>Chỉnh giả định</h3>${sl}</div>`:''}
      ${L.scen?`<div class="box plain"><h3>${L.scenTitle||'Chọn kịch bản'}</h3>${L.scen.map(o=>btn(o,' sc')).join('')}${L.scenNote?`<p class="note">${L.scenNote}</p>`:''}</div>`:''}
      <div class="box warn"><h3>Cố tình làm hỏng</h3>${L.breaks.map(b=>btn(b,' x')).join('')}</div>
      <div class="box"><h3>Cầu chì bảo vệ</h3>${L.fuses.map(b=>btn(b,'')).join('')}<button class="btn rs" data-act="reset">Đặt lại</button></div>
@@ -353,7 +360,14 @@ function run(L){
     if(G){const V=L.labels(S,C),bad=L.bad(S,C);for(const k in G.LB){G.LB[k].querySelector('span').textContent=V[k]||'';G.LB[k].classList.toggle('bad',!!bad[k]);G.LB[k].classList.toggle('sel',S.sel===k)}}
   }
   function check(){L.check(S,C);if(!done&&S.tasks.every(Boolean)){done=true;try{localStorage.setItem('fin-'+L.id,'1')}catch(e){}prog()}}
-  function tick(){if(!S.play)return;S.m++;L.step(S,L.calc(S));C=L.calc(S);snap();check();render()}
+  let SPD=1,STOP=0,stopAt=0;try{SPD=+localStorage.getItem('fin-speed')||1}catch(e){}
+  function adv(){S.m++;L.step(S,L.calc(S));C=L.calc(S);snap();check()}
+  function tick(){if(!S.play)return;adv();if(STOP&&S.m>=stopAt){S.play=false;STOP=0;tUI()}render()}
+  function loop(){tick();setTimeout(loop,900/SPD)}
+  function tUI(){$('tSp').textContent=String(SPD).replace('.',',')+'×';
+    document.querySelectorAll('[data-sp]').forEach(b=>b.classList.toggle('on',+b.dataset.sp===SPD));
+    document.querySelectorAll('[data-so]').forEach(b=>b.classList.toggle('on',+b.dataset.so===STOP));
+    $('tNote').textContent=`Mỗi ${L.unit||'tháng'} trong mô hình ứng với ${String(+(0.9/SPD).toFixed(2)).replace('.',',')} giây.`+(STOP?` Sẽ dừng ở ${L.unit||'tháng'} ${stopAt}.`:'')}
 
   const still=matchMedia('(prefers-reduced-motion: reduce)').matches;
   let tt=0,last=performance.now();const smooth={};
@@ -404,6 +418,14 @@ function run(L){
   $('r').addEventListener('input',e=>{L.main.set(S,+e.target.value);check();render()});
   document.querySelectorAll('[data-p]').forEach(b=>b.addEventListener('click',()=>{L.main.set(S,+b.dataset.p);check();render()}));
   $('play').addEventListener('click',()=>{S.play=!S.play;render()});
+  $('tBtn').addEventListener('click',e=>{const o=$('tset').hidden;$('tset').hidden=!o;e.currentTarget.setAttribute('aria-expanded',o);tUI()});
+  document.addEventListener('click',e=>{if(!$('tset').hidden&&!e.target.closest('.tw')){$('tset').hidden=true;$('tBtn').setAttribute('aria-expanded','false')}});
+  document.addEventListener('keydown',e=>{if(e.key==='Escape'&&!$('tset').hidden){$('tset').hidden=true;$('tBtn').setAttribute('aria-expanded','false');$('tBtn').focus()}});
+  $('tset').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;
+    if(b.dataset.sp){SPD=+b.dataset.sp;try{localStorage.setItem('fin-speed',SPD)}catch(e){}}
+    if(b.dataset.st){S.play=false;for(let i=0;i<+b.dataset.st;i++)adv()}
+    if(b.dataset.so!=null){STOP=+b.dataset.so;stopAt=S.m+STOP;if(STOP)S.play=true}
+    tUI();render()});
   $('tabs').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;S.tab=b.dataset.t;setTabs();render(true)});
   const doAct=a=>{if(a==='reset'){const k=S.tasks,tab=S.tab;S=fresh();S.tasks=k;S.tab=tab;C=L.calc(S);snap()}else if(L.actions&&L.actions[a])L.actions[a](S);else S[a]=!S[a];check();render()};
   $('pane').addEventListener('click',e=>{const b=e.target.closest('[data-act]');if(b)doAct(b.dataset.act)});
@@ -420,7 +442,7 @@ function run(L){
     if(d&&typeof d==='object'&&d.lesson===L.id&&d.S)S=Object.assign(fresh(),d.S);
     try{if(!window.THREE||!THREE.OrbitControls)throw new Error('three.js chưa tải');G=makeScene(L,api);requestAnimationFrame(()=>$('cv').classList.add('ready'))}catch(err){$('nogl').style.display='grid';$('cv').style.display='none';console.warn(err)}
     setTabs();C=L.calc(S);if(!S.hist.length)snap();render(true);
-    setInterval(tick,900);requestAnimationFrame(frame);
+    tUI();setTimeout(loop,900/SPD);requestAnimationFrame(frame);
   }
   window.claude?.hot?.snapshot?.(()=>({lesson:L.id,S}));
   window.claude?.hot?.ready?window.claude.hot.ready(start):start(window.claude?.hot?.data??{});

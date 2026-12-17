@@ -1,13 +1,13 @@
 {
 const {nf,pct,clamp,brow,plot}=Engine.ui;
 const T0=2.3,IMP=3300; // thuế quan thực tế 1/2025 (%), nhập khẩu Mỹ khoảng 3.300 tỷ USD/năm
-const imp=t=>100*Math.pow(1+t*0.85/100,-1.6);
+const imp=(t,el=1.6)=>100*Math.pow(1+t*0.85/100,-el);
 function core(S){
-  const t=S.t,vol=imp(t),rev=t/100*IMP*vol/100*0.9;
-  const fx=S.deal?0.25:0.15;               // phần nhà xuất khẩu nước ngoài tự gánh
+  const t=S.t,vol=imp(t,S.el),rev=t/100*IMP*vol/100*0.9;
+  const fx=clamp(S.fxs/100+(S.deal?0.1:0),0,0.9);               // phần nhà xuất khẩu nước ngoài tự gánh
   const plT=0.1*Math.max(0,t-T0)*(1-fx);    // mức giá tiêu dùng tăng thêm (%) khi đã truyền hết
-  const job=100+0.25*(t-T0)*0.4-0.3*(t-T0)*0.45-(S.retal?0.45*(t-T0)*0.5:0)+(S.retal&&S.aid?0:0);
-  return {vol,rev,fx,plT,hh:S.pl*1350,job:clamp(job,70,115),farm:S.retal?clamp(100-1.6*(t-T0),40,100):100};
+  const job=100+0.25*(t-T0)*0.4-0.3*(t-T0)*0.45-(S.retal?0.45*(t-T0)*S.rs/100:0);
+  return {vol,rev,fx,plT,hh:S.pl*1350,job:clamp(job,70,115),farm:S.retal?clamp(100-3.2*(t-T0)*S.rs/100,20,100):100};
 }
 Engine.run({
  id:'8.1',
@@ -32,11 +32,11 @@ Engine.run({
  ],
  main:{k:'t',label:'Thuế quan bình quân thực tế',min:0,max:40,step:0.5,presets:[2.3,3,7,17,30],fmt:v=>pct(v,v%1?1:0),
   show:S=>pct(S.t,1),set:(S,v)=>{S.t=v},note:S=>S.t<3?'mức trước 2025':S.t<8?'cao nhất từ thập niên 1940':S.t<20?'rất cao':'chiến tranh thương mại toàn diện'},
- fresh:()=>({t:2.3,pl:0,pass:0,retal:false,deal:false,aid:false,scotus:false,refund:0,revCum:0,hi:0,jobLow:false,refSeen:false}),
+ fresh:()=>({fxs:15,spd:7,el:1.6,rs:50,t:2.3,pl:0,pass:0,retal:false,deal:false,aid:false,scotus:false,refund:0,revCum:0,hi:0,jobLow:false,refSeen:false}),
  calc:core,
  flows(S,c){const k=v=>clamp(v,0,1);return {fp:k(c.vol/110),pt:k(c.rev/900),ph:k(S.pass*S.t/25),pf:k(S.t/25*0.8),hf:k(0.2+S.t/40),rt:S.retal?k(0.3+S.t/40):0,ft:S.aid&&S.retal?0.7:0,ct:S.refund>0?0.9:0}},
  step(S,c){
-  S.pl+=(c.plT-S.pl)/7;                 // giá bán lẻ điều chỉnh dần trong khoảng nửa năm
+  S.pl+=(c.plT-S.pl)/S.spd;                 // giá bán lẻ điều chỉnh dần trong khoảng nửa năm
   S.pass=c.plT>0.01?clamp(S.pl/c.plT,0,1):0;
   if(S.refund>0){S.refund=Math.max(0,S.refund-25)}else S.revCum+=c.rev/12;
   if(S.t>=17&&S.pass>0.6)S.hi++;
@@ -48,6 +48,7 @@ Engine.run({
   scotus:S=>{if(S.scotus)return;S.scotus=true;S.refund=Math.round(S.revCum*0.55);S.revCum=0;S.t=Math.max(T0,+(S.t*0.45).toFixed(1));S.play=true},
   retal:S=>{S.retal=!S.retal;S.play=true}
  },
+ sliders:[{k:'fxs',label:'Phần nước ngoài tự gánh (hạ giá bán)',min:0,max:60,step:5,fmt:v=>v+'%'},{k:'spd',label:'Thời gian đẩy thuế vào giá bán lẻ',min:1,max:18,step:1,fmt:v=>v+' tháng'},{k:'el',label:'Độ nhạy của lượng hàng nhập với giá',min:0.5,max:3,step:0.1,fmt:v=>nf(v,1)},{k:'rs',label:'Mức trả đũa của đối tác',min:0,max:100,step:10,fmt:v=>v+'%'}],
  breaks:[{act:'retal',label:'Đối tác đánh thuế trả đũa'},{act:'scotus',label:'Tòa án hủy thuế dựa trên IEEPA (2/2026)'}],
  fuses:[{act:'deal',label:'Thỏa thuận: nước ngoài giảm giá bán'},{act:'aid',label:'Ngân sách trợ cấp nông dân'}],
  flIntro:'Thuế quan là thuế đánh lên hàng nhập, do <b>công ty nhập khẩu Mỹ</b> nộp cho Hải quan. Câu hỏi thật là ai gánh nó sau cùng: nhà xuất khẩu nước ngoài (giảm giá bán), nhà nhập khẩu (bớt lãi), hay người tiêu dùng (trả giá cao hơn). Bồn cạnh Kho bạc là tiền thuế quan thu về.',
@@ -80,7 +81,7 @@ Engine.run({
   <p>Hệ số 0,1 vì hàng nhập chiếm khoảng một phần mười chi tiêu cuối cùng (tính cả linh kiện trong hàng làm tại Mỹ).</p>
   <h3>Thu thuế không tăng thẳng theo thuế suất</h3>
   <div class="eq">Thu = thuế × nhập khẩu × (lượng còn lại) = ${nf(S.t/100,3)} × ${IMP} × ${nf(c.vol/100,2)} × 0,9 ≈ <b>${nf(c.rev,0)} tỷ USD/năm</b></div>
-  ${plot(t=>t/100*IMP*imp(t)/100*0.9,0,60,S.t,x=>pct(x,0),v=>nf(v,0),'Thu thuế quan theo thuế suất')}
+  ${plot(t=>t/100*IMP*imp(t,S.el)/100*0.9,0,60,S.t,x=>pct(x,0),v=>nf(v,0),'Thu thuế quan theo thuế suất')}
   <p>Thuế càng cao thì hàng nhập càng ít, nên đường thu cong xuống. Thuế cấm vận thu về 0.</p>`}
 });
 }

@@ -2,9 +2,9 @@
 const {nf,pct,clamp,brow,plot}=Engine.ui;
 function core(S){
   const dep=Math.max(0,100-S.d)/100;                     // mức USD đã giảm (0..)
-  const flee=(S.sell?1:0)+(S.fee?0.8:0)-(S.anchor?0.6:0);
+  const flee=(S.sell?S.flx:0)+(S.fee?0.8:0)-(S.anchor?0.6:0);
   const demand=clamp(100-25*Math.max(0,flee)-30*dep*(S.anchor?0.3:1),30,110); // cầu của nước ngoài với trái phiếu Mỹ
-  const yT=4.3+0.03*(100-demand)+(S.fee?0.3:0)+(S.anchor?-0.15:0);
+  const yT=4.3+0.03*(S.fsh/30)*(100-demand)+(S.fee?0.3:0)+(S.anchor?-0.15:0);
   const goldT=100*(1+1.6*dep+0.2*Math.max(0,flee)+(S.anchor?0:0.08));
   const piFx=0.08*Math.max(0,100-S.d);                    // phần lạm phát thêm do hàng nhập đắt lên (điểm %)
   return {dep,flee,demand,yT,goldT,piFx};
@@ -33,17 +33,17 @@ Engine.run({
  ],
  main:{k:'tg',label:'USD mục tiêu (chỉ số, 100 = đầu 2025)',min:70,max:110,step:1,presets:[80,90,100,105],fmt:v=>nf(v,0),
   show:S=>nf(S.d,1),set:(S,v)=>{S.tg=v},note:S=>S.tg<85?'giảm rất sâu':S.tg<95?'yếu đi':S.tg<=102?'giữ nguyên':'mạnh lên'},
- fresh:()=>({tg:100,d:100,y:4.3,gold:100,tb:3.1,tbPeak:3.1,tbLow:3.1,pi:0,sell:false,fee:false,anchor:false,jSeen:false,both:false}),
+ fresh:()=>({lagM:10,fsh:30,flx:1,tg:100,d:100,y:4.3,gold:100,tb:3.1,tbPeak:3.1,tbLow:3.1,pi:0,sell:false,fee:false,anchor:false,jSeen:false,both:false}),
  calc:core,
  flows(S,c){const k=v=>clamp(v,0,1);return {wx:k((100-S.tg)/25+0.1),xf:k(0.3+c.dep*2.5),fi:k(0.4+c.dep*1.5),ib:k(c.demand/120),bx:k(c.demand/130),ig:c.flee>0||c.dep>0.1?k(0.3+c.dep*2+c.flee/3):0,is:S.sell?0.9:0}},
  step(S,c){
-  const tgt=S.tg-(S.sell?8:0)-(S.fee?4:0);
+  const tgt=S.tg-(S.sell?8*S.flx:0)-(S.fee?4:0);
   const dPrev=S.d;S.d+=(tgt-S.d)/4;
   c=core(S);
   S.y+=(c.yT-S.y)/3;
   S.gold+=(c.goldT-S.gold)/5;
   // đường chữ J: giá nhập đắt lên ngay, khối lượng phản ứng chậm
-  S.lag=(S.lag||0)+((100-S.d)-(S.lag||0))/10;
+  S.lag=(S.lag||0)+((100-S.d)-(S.lag||0))/S.lagM;
   S.tb=3.1+0.03*Math.max(0,(100-S.d)-S.lag)*1.4-0.045*S.lag;
   S.tbPeak=Math.max(S.tbPeak,S.tb);S.tbLow=Math.min(S.tbLow,S.tb);
   S.pi+=(c.piFx-S.pi)/6;
@@ -51,6 +51,7 @@ Engine.run({
   if(S.d<95&&S.y>4.8&&S.sell)S.both=true;
  },
  check(S){if(S.jSeen)S.tasks[0]=1;if(S.both)S.tasks[1]=1;if(S.gold>=140)S.tasks[2]=1},
+ sliders:[{k:'lagM',label:'Độ trễ để xuất nhập khẩu phản ứng',min:3,max:24,step:1,fmt:v=>v+' tháng'},{k:'fsh',label:'Tỷ trọng nợ Mỹ do nước ngoài giữ',min:15,max:45,step:1,fmt:v=>v+'%'},{k:'flx',label:'Mức hoảng loạn khi bán tháo',min:0.2,max:2,step:0.1,fmt:v=>nf(v,1)+'×'}],
  breaks:[{act:'sell',label:'Bán tháo tài sản Mỹ (như 4/2025)'},{act:'fee',label:'Đánh phí lên lãi trái phiếu người nước ngoài giữ'}],
  fuses:[{act:'anchor',label:'Fed độc lập và ngân sách đáng tin'}],
  flIntro:'Đô la người nước ngoài kiếm được khi bán hàng cho Mỹ phần lớn quay lại mua tài sản Mỹ, nhất là trái phiếu Kho bạc. Đẩy USD yếu đi giúp xuất khẩu, nhưng cũng là bảo chủ nợ của mình rằng tài sản họ đang giữ sẽ mất giá. Mỗi bước là một tháng.',

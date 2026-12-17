@@ -3,12 +3,12 @@ const {nf,pct,clamp,brow,plot}=Engine.ui;
 const PRIM=3.7; // thâm hụt sơ cấp nền (% GDP) để thâm hụt tổng khớp 6,2% năm tài khóa 2026
 function core(S){
   const tar=S.tarOn?S.tar:0;
-  const boost=S.cut*0.25*Math.exp(-S.m/12);           // kích cầu ngắn hạn, phai dần trong vài năm
-  const g=4+boost-(S.rec?3:0);                          // tăng trưởng GDP danh nghĩa (%/năm)
+  const boost=S.cut*S.dyn*Math.exp(-S.m/12);           // kích cầu ngắn hạn, phai dần trong vài năm
+  const g=S.gr+2+boost-(S.rec?3:0);                          // tăng trưởng GDP danh nghĩa (%/năm)
   const prim=PRIM+S.cut-tar-S.spend+(S.rec?2.5:0)-0.15*boost*4;
   const int=S.ay*S.debt/100;
   const def=prim+int;
-  const yT=4.1+0.05*(S.debt-100)+0.15*Math.max(0,def-5)+(S.hike?1.2:0)-(S.plan?0.4:0)-(S.rec?0.8:0);
+  const yT=4.1+S.ys*(S.debt-100)+0.15*Math.max(0,def-5)+(S.hike?1.2:0)-(S.plan?0.4:0)-(S.rec?0.8:0);
   return {tar,boost,g,prim,int,def,yT};
 }
 const Q=['Q1','Q2','Q3','Q4'];
@@ -37,8 +37,8 @@ Engine.run({
  ],
  main:{k:'cut',label:'Cắt thuế mới (% GDP mỗi năm)',min:0,max:3,step:0.1,presets:[0,0.6,1,2],fmt:v=>nf(v,1)+'%',
   show:S=>pct(S.cut,1)+' GDP',set:(S,v)=>{S.cut=v},note:S=>S.cut<0.3?'giữ nguyên':S.cut<0.8?'cỡ TCJA 2017':S.cut<1.4?'cỡ luật 2025':'rất lớn'},
- sliders:[{k:'tar',label:'Thuế quan bù (% GDP)',min:0,max:1.5,step:0.1,fmt:v=>nf(v,1)+'%'},{k:'spend',label:'Cắt chi tiêu (% GDP)',min:0,max:3,step:0.1,fmt:v=>nf(v,1)+'%'}],
- fresh:()=>({cut:0,tar:0.6,tarOn:true,spend:0,plan:false,rec:false,hike:false,debt:100,ay:3.3,y:4.5,int0:3.3,hi110:false,intHi:false,flat:0}),
+ sliders:[{k:'tar',label:'Thuế quan bù (% GDP)',min:0,max:1.5,step:0.1,fmt:v=>nf(v,1)+'%'},{k:'spend',label:'Cắt chi tiêu (% GDP)',min:0,max:3,step:0.1,fmt:v=>nf(v,1)+'%'},{k:'gr',label:'Tăng trưởng thực nền (%/năm)',min:0,max:4,step:0.1,fmt:v=>nf(v,1)+'%'},{k:'dyn',label:'Cắt thuế kích tăng trưởng (hệ số)',min:0,max:1,step:0.05,fmt:v=>nf(v,2)},{k:'ys',label:'Lợi suất nhạy với nợ (điểm % mỗi 10% GDP)',min:0,max:0.15,step:0.01,fmt:v=>nf(v*10,1)}],
+ fresh:()=>({gr:2,dyn:0.25,ys:0.05,cut:0,tar:0.6,tarOn:true,spend:0,plan:false,rec:false,hike:false,debt:100,ay:3.3,y:4.5,int0:3.3,hi110:false,intHi:false,flat:0}),
  calc:core,
  flows(S,c){const k=v=>clamp(v,0,1);return {ht:k(0.75-S.cut/5-(S.rec?0.2:0)),ft:k(0.45-S.cut/10),pt:k(c.tar/1.2),ct:k(0.2+S.cut/3),bt:k(c.def/10),ti:k(c.int/6),th:k(0.75-S.spend/5),hf:k(0.55+c.boost/2-(S.rec?0.25:0))}},
  step(S,c){
