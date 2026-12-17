@@ -31,7 +31,12 @@ L=[
  ('6-1','Lãi lỗ quán cà phê','Báo cáo kết quả kinh doanh, chi phí cố định, điểm hòa vốn qua một quán cà phê.'),
  ('6-2','Bảng cân đối','Tài sản bằng nợ cộng vốn chủ, tỷ lệ nợ/vốn và thanh toán hiện hành.'),
  ('6-3','Có lãi vẫn phá sản','Lợi nhuận khác tiền mặt: vốn lưu động và chu kỳ chuyển đổi tiền.'),
- ('6-4','Lãi suất và doanh nghiệp','Ba công ty, ba cách vay nợ, ai khổ nhất khi lãi suất tăng.')
+ ('6-4','Lãi suất và doanh nghiệp','Ba công ty, ba cách vay nợ, ai khổ nhất khi lãi suất tăng.'),
+ ('7-1','Giá cổ phiếu','Giá trị đến từ lợi nhuận tương lai, lãi suất và tâm lý đám đông.'),
+ ('7-2','Giá trái phiếu','Lãi suất tăng thì trái phiếu giảm giá, kỳ hạn và thời lượng.'),
+ ('7-3','Vàng và bạc','Nỗi sợ, lãi suất thực và NHTW kéo giá vàng thế nào.'),
+ ('7-4','Đường cong lợi suất','Lợi suất 2 năm và 10 năm, đảo ngược và tín hiệu suy thoái.'),
+ ('7-5','Đa dạng hóa','Rủi ro riêng, rủi ro chung và vì sao không dồn hết vào một mã.')
 ]
 scripts='''<script src="https://cdn.jsdelivr.net/npm/three@0.147.0/build/three.min.js" integrity="sha384-vV17nr/rMaJqmeZkFUzXLpHdQ+ME5QHKdydaqqN+3Ga39RJlNrTatJxHwGV4ml2C" crossorigin="anonymous"></script>
 <script src="https://cdn.jsdelivr.net/npm/three@0.147.0/examples/js/controls/OrbitControls.js" integrity="sha384-I0DMsfimAPIqWT8lF+oA997gRgdUi3jhidoTq3fN0zmn35smXZukD01FLnsPRU9i" crossorigin="anonymous"></script>'''
