@@ -23,7 +23,11 @@ L=[
  ('2-2','Giá bát phở','Tách giá phở thành thịt, gas, mặt bằng, lương để thấy lạm phát đến từ đâu.'),
  ('2-3','Đường cong Phillips','Thất nghiệp và lạm phát kéo co, kỳ vọng làm đường cong dịch lên.'),
  ('2-4','Chu kỳ kinh tế','Nợ tích lại lúc bùng nổ và kéo kinh tế xuống lúc suy thoái.'),
- ('2-5','USD mạnh','DXY, tỷ giá USD/VND, dự trữ ngoại hối và hàng nhập.')
+ ('2-5','USD mạnh','DXY, tỷ giá USD/VND, dự trữ ngoại hối và hàng nhập.'),
+ ('5-1','Tiền tiết kiệm đi đâu','Ngân hàng nhận tiền gửi ngắn hạn, cho vay dài hạn, và điều gì xảy ra khi mọi người cùng rút.'),
+ ('5-2','Vốn đệm ngân hàng','Đòn bẩy, ROE và vì sao ngân hàng cần vốn đệm theo chuẩn Basel.'),
+ ('5-3','Quỹ tiền tệ','Quỹ thị trường tiền tệ, lời hứa 1 USD và cơn rút tiền năm 2008.'),
+ ('5-4','Khủng hoảng 2008','Từ giá nhà Mỹ đến Lehman, thị trường liên ngân hàng đóng băng và thất nghiệp.')
 ]
 scripts='''<script src="https://cdn.jsdelivr.net/npm/three@0.147.0/build/three.min.js" integrity="sha384-vV17nr/rMaJqmeZkFUzXLpHdQ+ME5QHKdydaqqN+3Ga39RJlNrTatJxHwGV4ml2C" crossorigin="anonymous"></script>
 <script src="https://cdn.jsdelivr.net/npm/three@0.147.0/examples/js/controls/OrbitControls.js" integrity="sha384-I0DMsfimAPIqWT8lF+oA997gRgdUi3jhidoTq3fN0zmn35smXZukD01FLnsPRU9i" crossorigin="anonymous"></script>'''

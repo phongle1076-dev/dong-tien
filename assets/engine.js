@@ -15,7 +15,7 @@ const CH=[
  ['Cổ phiếu, trái phiếu, vàng, bạc',['Giá cổ phiếu đến từ đâu?','Vì sao lãi suất tăng thì trái phiếu giảm giá?','Vì sao người ta chạy về vàng khi sợ?','Đường cong lợi suất đảo ngược báo hiệu gì?','Vì sao không bỏ hết trứng vào một giỏ?']],
  ['Playbook kinh tế của Trump (2017–2029)',['Thuế quan: ai thực sự trả tiền?','Cắt thuế 2017 và 2025: ai bù phần thiếu?','Tổng thống muốn lãi thấp, Fed nghe ai?','Vì sao Nhà Trắng muốn USD yếu hơn?','Kịch bản đến hết nhiệm kỳ (1/2029)']]
 ];
-const LIVE=['1.1','1.2','1.3','1.4','2.1','2.2','2.3','2.4','2.5','3.1','3.2','3.3','3.4','3.5','4.1','4.2','4.3','4.4','8.1','8.2','8.3','8.4','8.5'];
+const LIVE=['1.1','1.2','1.3','1.4','2.1','2.2','2.3','2.4','2.5','3.1','3.2','3.3','3.4','3.5','4.1','4.2','4.3','4.4','5.1','5.2','5.3','5.4','8.1','8.2','8.3','8.4','8.5'];
 const isDone=id=>{try{return localStorage.getItem('fin-'+id)==='1'}catch(e){return false}};
 
 /* ---------- ui helpers for lesson configs ---------- */
