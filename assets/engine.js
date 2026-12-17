@@ -88,7 +88,7 @@ function shell(L,G){
   document.body.innerHTML=`${topbar('../',true)}
 <main class="ws" id="ws">
  <aside class="side" id="side" aria-label="Danh sách bài học">
-  <div class="sh"><div><span>${ORDER.length} bài học 3D</span><span id="pall2"></span></div><small>${LIVE.length} bài đã mở · ${ORDER.length-LIVE.length} bài sắp có</small></div>
+  <div class="sh"><div><span>${ORDER.length} bài học 3D</span><span id="pall2"></span></div><small>${ORDER.length-LIVE.length?LIVE.length+' bài đã mở · '+(ORDER.length-LIVE.length)+' bài sắp có':'Đã mở đủ '+ORDER.length+' bài'}</small></div>
   <nav class="slist" id="slist"></nav>
  </aside>
  <section class="view">
