@@ -1,0 +1,440 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Fed tăng lãi suất · Dòng tiền vận hành thế nào</title>
+<meta name="claude:search" content="Bài học tương tác bằng tiếng Việt: khi Fed tăng lãi suất, tiền chạy đi đâu. Người học kéo thanh lãi suất, xem các dòng tiền chạy giữa Fed, ngân hàng, hộ gia đình, doanh nghiệp, trái phiếu, cổ phiếu và vàng, rồi cố tình làm sụp một ngân hàng và bật cầu chì để cứu. Bố cục kiểu khóa học: thanh bài học bên trái, sơ đồ động ở giữa, các tab Tổng quan, Các khối, Dòng tiền, Toán.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#e7e4df,#171513);--panel:light-dark(#ffffff,#221f1c);--ink:light-dark(#141210,#ece8e2);--mute:light-dark(#5e5852,#a39c94);--line:light-dark(#cfcac3,#3a3531);--acc:#c8371e;--soft:light-dark(#f4f2ee,#1c1a17)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html,body{height:100%}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 "Be Vietnam Pro",system-ui,sans-serif;overflow-x:clip}
+button,input{font:inherit;color:inherit}
+button{cursor:pointer}
+:focus-visible{outline:3px solid var(--acc);outline-offset:2px}
+.scroll{overflow-x:auto;border-radius:10px}
+.app{display:grid;grid-template-columns:280px minmax(0,1fr);min-height:100%}
+aside{background:var(--ink);color:var(--bg);padding:20px 16px;overflow:auto;max-height:100vh;position:sticky;top:0;align-self:start}
+@media(min-width:901px){.app{background:linear-gradient(to right,var(--ink) 280px,transparent 280px)}}
+aside h2{font-size:18px;margin:0 0 4px}
+.prog{font-size:14px;opacity:.8;margin-bottom:6px}
+.pbar{height:6px;background:color-mix(in srgb,var(--bg) 25%,transparent);border-radius:3px;margin-bottom:18px}
+.pbar i{display:block;height:100%;background:var(--acc);border-radius:3px;width:0;transition:width .4s}
+.ch{margin:0 0 14px}
+.ch b{display:block;font-size:13px;opacity:.65;font-weight:500;margin-bottom:4px}
+.ch a{display:flex;gap:8px;font-size:14px;padding:6px 8px;border-radius:6px;color:inherit;text-decoration:none;opacity:.55;line-height:1.35}
+.ch a span{flex:none;width:28px;opacity:.8}
+.ch a.on{opacity:1;background:var(--acc);color:#fff}
+.ch a.done span::after{content:" ✓"}
+main{padding:20px clamp(16px,3vw,36px) 40px;display:flex;flex-direction:column;gap:16px}
+.head small{color:var(--mute);font-size:14px}
+h1{font-size:clamp(30px,4vw,46px);line-height:1.05;margin:4px 0 0;font-weight:700;letter-spacing:-.01em}
+.stage{background:var(--panel);border-radius:14px;padding:14px;display:flex;flex-direction:column;gap:12px}
+.chips{display:flex;flex-wrap:wrap;gap:8px 18px;font-size:14px;color:var(--mute)}
+.chips b{color:var(--ink);font-size:18px;margin-left:4px}
+.chips .bad b{color:var(--acc)}
+svg#g{width:100%;min-width:620px;height:auto;display:block;background:var(--soft);border-radius:10px}
+.node rect{fill:var(--panel);stroke:var(--ink);stroke-width:2}
+.node.hot rect{stroke:var(--acc);stroke-width:4}
+.node.dead rect{fill:var(--acc);stroke:var(--acc)}
+.node.dead text{fill:#fff}
+.node text{fill:var(--ink);font-size:17px;font-weight:700;text-anchor:middle}
+.node text.v{font-size:14px;font-weight:500;fill:var(--mute)}
+.node.dead text.v{fill:#fff}
+.edge{fill:none;stroke:var(--line);stroke-linecap:round}
+.edge.red{stroke:color-mix(in srgb,var(--acc) 45%,transparent)}
+.elab{font-size:12.5px;fill:var(--mute);text-anchor:middle;paint-order:stroke;stroke:var(--soft);stroke-width:4px}
+.dot{fill:var(--ink)}
+.dot.red{fill:var(--acc)}
+.ctrl{display:grid;grid-template-columns:minmax(0,1.4fr) minmax(0,1fr);gap:14px}
+.box{border:1px solid var(--line);border-radius:10px;padding:12px 14px}
+.box h3{font-size:15px;margin:0 0 8px}
+.rate{display:flex;align-items:baseline;gap:10px;flex-wrap:wrap}
+.rate output{font-size:40px;font-weight:700;line-height:1}
+.rate small{color:var(--mute);font-size:14px}
+input[type=range]{width:100%;height:44px;accent-color:var(--acc)}
+.row{display:flex;gap:8px;flex-wrap:wrap}
+.btn{min-height:44px;padding:8px 14px;border-radius:8px;border:2px solid var(--ink);background:var(--panel);font-weight:500;font-size:15px}
+.btn.p{background:var(--ink);color:var(--bg)}
+.btn.x{background:var(--acc);border-color:var(--acc);color:#fff}
+label.t{display:flex;gap:10px;align-items:flex-start;font-size:15px;min-height:36px;padding:4px 0;cursor:pointer}
+label.t input{width:20px;height:20px;margin-top:2px;accent-color:var(--acc);flex:none}
+.tabs{display:flex;gap:4px;border-bottom:2px solid var(--ink);overflow-x:auto}
+.tabs button{border:0;background:none;padding:10px 16px;min-height:44px;font-weight:500;font-size:16px;border-radius:8px 8px 0 0;flex:none}
+.tabs button[aria-selected=true]{background:var(--ink);color:var(--bg)}
+.pane{background:var(--panel);border-radius:0 0 14px 14px;padding:18px clamp(14px,2.5vw,26px);margin-top:-16px}
+.pane p{max-width:70ch;margin:0 0 12px}
+.lead{font-size:18px}
+.tasks{list-style:none;padding:0;margin:8px 0 0;display:grid;gap:8px}
+.tasks li{display:flex;gap:10px;align-items:flex-start;padding:10px 12px;border:1px solid var(--line);border-radius:8px}
+.tasks li i{flex:none;width:22px;height:22px;border:2px solid var(--ink);border-radius:50%;margin-top:2px}
+.tasks li.ok i{background:var(--acc);border-color:var(--acc)}
+.tasks li.ok{color:var(--mute)}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:14px}
+.kv{display:flex;justify-content:space-between;gap:10px;padding:4px 0;border-bottom:1px solid var(--line);font-size:15px}
+.kv b{font-variant-numeric:tabular-nums}
+.bs{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:10px;margin-top:6px}
+.bs h4{margin:0 0 4px;font-size:13px;color:var(--mute);font-weight:500}
+.seg{display:flex;align-items:center;padding:0 8px;font-size:13px;color:#fff;border-radius:4px;margin-bottom:2px;background:#5e5852;overflow:hidden;white-space:nowrap;width:100%}
+.seg.loss{background:var(--acc)}
+.seg.cap{background:var(--ink);color:var(--bg)}
+.fl{display:grid;grid-template-columns:minmax(0,13em) minmax(0,1fr) 3.5em;gap:10px;align-items:center;padding:8px 0;border-bottom:1px solid var(--line);font-size:15px}
+.fl .bar{height:10px;background:var(--soft);border-radius:5px}
+.fl .bar i{display:block;height:100%;background:var(--ink);border-radius:5px}
+.fl .bar i.red{background:var(--acc)}
+.fl em{font-style:normal;font-weight:700;text-align:right}
+.fl p{grid-column:1/-1;margin:0;color:var(--mute);font-size:14px}
+.math{display:grid;gap:14px}
+.eq{font-size:17px;background:var(--soft);border-radius:8px;padding:10px 12px;overflow-x:auto;white-space:nowrap}
+.eq b{color:var(--acc)}
+.note{font-size:13px;color:var(--mute)}
+.alert{border-left:4px solid var(--acc);padding:8px 12px;background:color-mix(in srgb,var(--acc) 10%,var(--panel));border-radius:0 8px 8px 0;font-size:15px}
+@media(max-width:900px){.app{grid-template-columns:1fr}aside{position:static;max-height:none}aside .chs{display:none}aside.open .chs{display:block}.ctrl{grid-template-columns:1fr}}
+@media(min-width:901px){#menu{display:none}}
+@media(max-width:560px){.fl{grid-template-columns:minmax(0,1fr) 3.5em}.fl .bar{grid-column:1/-1;order:3}}
+</style>
+</head>
+<body>
+<div class="app">
+<aside id="side">
+  <h2><a href="../" style="color:inherit;text-decoration:none">Dòng tiền vận hành thế nào</a></h2>
+  <div class="prog" id="prog">Tiến độ: 0/31 bài</div>
+  <div class="pbar"><i id="pbar"></i></div>
+  <button class="btn" id="menu" style="color:var(--bg);border-color:var(--bg);background:none;margin-bottom:12px">Danh sách bài</button>
+  <div class="chs" id="chs"></div>
+</aside>
+<main>
+  <div class="head">
+    <small>Chương 3 · Fed và ngân hàng trung ương · Bài 3.2</small>
+    <h1>Khi Fed tăng lãi suất, tiền chạy đi đâu?</h1>
+  </div>
+
+  <section class="stage">
+    <div class="chips" id="chips"></div>
+    <div class="scroll"><svg id="g" viewBox="0 0 960 600" role="img" aria-label="Sơ đồ dòng tiền giữa Fed, ngân hàng, hộ gia đình, doanh nghiệp, nước ngoài và các thị trường"></svg></div>
+    <div class="ctrl">
+      <div class="box">
+        <h3>Công tắc: lãi suất điều hành của Fed</h3>
+        <div class="rate"><output id="rOut">0,50%</output><small id="rNote">gần mức 0, tiền rẻ</small></div>
+        <input type="range" id="r" min="0" max="8" step="0.25" value="0.5" aria-label="Lãi suất điều hành">
+        <div class="row">
+          <button class="btn p" id="play">Tạm dừng thời gian</button>
+          <button class="btn" id="reset">Đặt lại</button>
+        </div>
+      </div>
+      <div class="box">
+        <h3>Cố tình làm hỏng</h3>
+        <label class="t"><input type="checkbox" id="longB"> Ngân hàng dồn tiền gửi vào trái phiếu dài hạn lúc lãi suất thấp</label>
+        <div class="row" style="margin:6px 0 8px"><button class="btn x" id="shock">Tăng sốc lên 5% trong 1 năm</button></div>
+        <h3 style="margin-top:6px">Cầu chì bảo vệ</h3>
+        <label class="t"><input type="checkbox" id="fFed"> Fed cho ngân hàng vay khẩn cấp, nhận trái phiếu theo mệnh giá</label>
+        <label class="t"><input type="checkbox" id="fIns"> Bảo lãnh toàn bộ tiền gửi</label>
+      </div>
+    </div>
+  </section>
+
+  <div class="tabs" role="tablist" id="tabs">
+    <button role="tab" data-t="ov" aria-selected="true">Tổng quan</button>
+    <button role="tab" data-t="bl" aria-selected="false">Các khối</button>
+    <button role="tab" data-t="fl" aria-selected="false">Dòng tiền</button>
+    <button role="tab" data-t="mt" aria-selected="false">Toán</button>
+  </div>
+  <section class="pane" id="pane" role="tabpanel"></section>
+  <p class="note">Mô hình minh họa đã đơn giản hóa để thấy chiều hướng, không phải dự báo. Mỗi nhịp là một tháng.</p>
+</main>
+</div>
+
+<script>
+{
+const $=id=>document.getElementById(id);
+const nf=(x,d=1)=>x.toLocaleString('vi-VN',{minimumFractionDigits:d,maximumFractionDigits:d});
+const pct=(x,d=2)=>nf(x,d)+'%';
+const CH=[
+ ['Chương 1. Tiền là gì và nó chảy qua đâu',['Tờ 100 nghìn trong ví thực ra là gì?','Ai tạo ra tiền?','Lương của tôi đi đâu sau khi tiêu?','Vì sao nợ của người này là tài sản của người kia?']],
+ ['Chương 2. Đo sức khỏe nền kinh tế',['GDP tăng 3% thì túi tiền tôi có dày thêm?','Vì sao bát phở năm nay đắt hơn?','Thất nghiệp và lạm phát có kéo co nhau?','Vì sao cứ vài năm lại suy thoái?','Vì sao USD mạnh thì hàng nhập rẻ đi?']],
+ ['Chương 3. Fed và ngân hàng trung ương',['Fed thực sự là ai?','Khi Fed tăng lãi suất, tiền chạy đi đâu?','QE: Fed "in tiền" như thế nào?','QT: khi Fed rút bớt tiền','Khi mọi người đổ xô rút tiền, ai cứu ngân hàng?']],
+ ['Chương 4. Chính phủ và Kho bạc',['Thuế tôi nộp đi đâu?','Chi nhiều hơn thu thì lấy tiền ở đâu?','Mỹ có thể vỡ nợ không?','Tấm séc hỗ trợ năm 2020 đã đi đâu?']],
+ ['Chương 5. Ngân hàng và hệ thống tài chính',['Ngân hàng làm gì với tiền tiết kiệm của tôi?','Vì sao ngân hàng cần vốn đệm?','Quỹ tiền tệ có an toàn như gửi ngân hàng?','Khủng hoảng 2008 lan ra thế nào?']],
+ ['Chương 6. Đọc báo cáo tài chính',['Quán cà phê kiếm lời thế nào?','Công ty sở hữu gì và nợ ai?','Vì sao có lãi mà vẫn phá sản?','Lãi suất tăng thì công ty nào khổ nhất?']],
+ ['Chương 7. Cổ phiếu, trái phiếu, vàng, bạc',['Giá cổ phiếu đến từ đâu?','Vì sao lãi suất tăng thì trái phiếu giảm giá?','Vì sao người ta chạy về vàng khi sợ?','Đường cong lợi suất đảo ngược báo hiệu gì?','Vì sao không bỏ hết trứng vào một giỏ?']]
+];
+const TOTAL=CH.reduce((a,c)=>a+c[1].length,0);
+
+/* ---------- state ---------- */
+const fresh=()=>({r:0.5,tr:0.5,m:0,pi:6,u:3.7,longB:false,fFed:false,fIns:false,dep:92,fedLoan:0,run:false,dead:false,ranOnce:false,saved:false,play:true,tab:'ov',tasks:[0,0,0],m4:null});
+let S=fresh();
+let done=false;
+try{done=localStorage.getItem('fin-3.2')==='1'}catch(e){}
+
+const Y0=1.5+0.55*0.5;
+function calc(){
+  const r=S.r, y10=1.5+0.55*r, real=r-S.pi;
+  const loan=100*Math.exp(-0.16*(r-0.5));
+  const spend=100*(0.62+0.38*loan/100);
+  const dep=Math.max(0.05,0.65*r-0.2);
+  const mort=y10+1.7;
+  let bp=0;for(let t=1;t<=10;t++)bp+=2/Math.pow(1+y10/100,t);bp+=100/Math.pow(1+y10/100,10);
+  const stock=100*(Y0+5)/(y10+5)*(1-0.015*Math.max(0,r-3));
+  const gold=100*Math.exp(-0.07*(real-(0.5-6)));
+  const usd=100+2.5*(r-0.5);
+  const B=S.longB?{res:10,loan:35,bond:55,dur:9}:{res:10,loan:50,bond:40,dur:4};
+  const loss=B.bond*B.dur*Math.max(0,y10-1.6)/100;
+  const cap=8-loss;
+  return {r,y10,real,loan,spend,dep,mort,bp,stock,gold,usd,B,loss,cap};
+}
+
+/* ---------- diagram ---------- */
+const N={
+ fed:{x:480,y:62,l:'Fed'},
+ fx:{x:840,y:62,l:'Nước ngoài'},
+ bank:{x:480,y:262,l:'Ngân hàng'},
+ hh:{x:140,y:262,l:'Hộ gia đình'},
+ firm:{x:820,y:262,l:'Doanh nghiệp'},
+ bond:{x:200,y:520,l:'Trái phiếu, quỹ'},
+ stk:{x:480,y:520,l:'Cổ phiếu'},
+ gold:{x:760,y:520,l:'Vàng'}
+};
+const E=[
+ {id:'fb',a:'fed',b:'bank',o:-40,l:'Lãi trả trên dự trữ',lt:.28},
+ {id:'bh',a:'bank',b:'hh',o:-26,l:'Cho vay mua nhà, xe',lt:.5},
+ {id:'hb',a:'hh',b:'bank',o:-80,l:'Gửi tiết kiệm, trả lãi',lt:.5},
+ {id:'bf',a:'bank',b:'firm',o:34,l:'Cho vay kinh doanh',lt:.5},
+ {id:'hf',a:'hh',b:'firm',o:200,l:'Chi tiêu',lt:.3},
+ {id:'fh',a:'firm',b:'hh',o:-120,l:'Lương',lt:.3},
+ {id:'hbo',a:'hh',b:'bond',o:30,l:'Mua trái phiếu, gửi quỹ',lt:.5},
+ {id:'hs',a:'hh',b:'stk',o:40,l:'Mua cổ phiếu',lt:.55},
+ {id:'hg',a:'hh',b:'gold',o:90,l:'Mua vàng',lt:.72},
+ {id:'xb',a:'fx',b:'bank',o:30,l:'Vốn ngoại đổ vào USD',lt:.45},
+ {id:'run',a:'bank',b:'hh',o:44,l:'Rút tiền ồ ạt',lt:.5,red:1},
+ {id:'em',a:'fed',b:'bank',o:40,l:'Cho vay khẩn cấp',lt:.5,red:1}
+];
+const NS='http://www.w3.org/2000/svg';
+const g=$('g');
+const mk=(t,a,p)=>{const e=document.createElementNS(NS,t);for(const k in a)e.setAttribute(k,a[k]);(p||g).appendChild(e);return e};
+const W=150,H=64;
+function edgePath(e){
+  const A=N[e.a],B=N[e.b];
+  const dx=B.x-A.x,dy=B.y-A.y,L=Math.hypot(dx,dy),nx=-dy/L,ny=dx/L;
+  // flip normal so the same offset sign keeps a consistent side for both directions
+  const s=(e.a<e.b)?1:-1;
+  const cx=(A.x+B.x)/2+nx*e.o*s,cy=(A.y+B.y)/2+ny*e.o*s;
+  return `M${A.x},${A.y} Q${cx},${cy} ${B.x},${B.y}`;
+}
+const DOTS=7;
+const gE=mk('g',{}),gD=mk('g',{}),gN=mk('g',{}),gL=mk('g',{});
+for(const e of E){
+  e.p=mk('path',{d:edgePath(e),class:'edge'+(e.red?' red':'')},gE);
+  e.len=e.p.getTotalLength();
+  e.dots=[...Array(DOTS)].map(()=>mk('circle',{r:5.5,class:'dot'+(e.red?' red':'')},gD));
+  const pt=e.p.getPointAtLength(e.len*e.lt);
+  e.t=mk('text',{x:pt.x,y:pt.y-8,class:'elab'},gL);e.t.textContent=e.l;
+  e.s=0;
+}
+for(const k in N){
+  const n=N[k];
+  n.g=mk('g',{class:'node'},gN);
+  mk('rect',{x:n.x-W/2,y:n.y-H/2,width:W,height:H,rx:10},n.g);
+  const t=mk('text',{x:n.x,y:n.y-4},n.g);t.textContent=n.l;
+  n.v=mk('text',{x:n.x,y:n.y+18,class:'v'},n.g);
+}
+
+/* ---------- flows ---------- */
+function flows(c){
+  const dead=S.dead;
+  const f={
+   fb:c.r/8,
+   bh:dead?0:0.85*c.loan/100,
+   hb:dead?0:0.2+c.r/10,
+   bf:dead?0:0.85*c.loan/100,
+   hf:0.85*c.spend/100,
+   fh:Math.max(.15,0.85*(1-(S.u-3.5)/5)),
+   hbo:Math.min(1,0.08+c.r/7),
+   hs:Math.max(.05,0.9-c.r/8),
+   hg:Math.min(1,Math.max(.05,0.35-(c.real+1)*0.08)),
+   xb:Math.min(1,0.05+c.r/8),
+   run:S.run&&!dead?1:0,
+   em:S.run&&S.fFed&&!dead?0.9:0
+  };
+  if(dead){f.fb=0;f.xb=0}
+  return f;
+}
+const FX={
+ fb:['Fed → Ngân hàng: lãi trên dự trữ','Fed trả lãi cho tiền ngân hàng gửi tại Fed. Lãi càng cao, ngân hàng càng ít muốn cho vay rủi ro.'],
+ bh:['Ngân hàng → Hộ gia đình: cho vay','Lãi vay nhà, vay xe tăng theo, nên ít người vay hơn. Tiền mới tạo ra qua cho vay chậm lại.'],
+ hb:['Hộ gia đình → Ngân hàng: gửi tiết kiệm','Lãi tiết kiệm hấp dẫn hơn, nhiều người để dành thay vì tiêu.'],
+ bf:['Ngân hàng → Doanh nghiệp: vay kinh doanh','Vốn đắt lên, doanh nghiệp hoãn mở rộng, nhà máy mới, tuyển dụng.'],
+ hf:['Hộ gia đình → Doanh nghiệp: chi tiêu','Ít vay hơn, tiết kiệm nhiều hơn, nên tiêu ít đi. Đây là cách giá cả hạ nhiệt.'],
+ fh:['Doanh nghiệp → Hộ gia đình: lương','Doanh thu chậm lại thì tuyển ít đi, thất nghiệp nhích lên sau vài tháng.'],
+ hbo:['Hộ gia đình → Trái phiếu, quỹ tiền tệ','Tiền mới tìm đến chỗ trả lãi cao, không rủi ro: trái phiếu mới phát hành và quỹ thị trường tiền tệ.'],
+ hs:['Hộ gia đình → Cổ phiếu','Khi gửi tiết kiệm đã được lãi cao, cổ phiếu kém hấp dẫn hơn và lợi nhuận tương lai bị chiết khấu mạnh hơn.'],
+ hg:['Hộ gia đình → Vàng','Vàng không trả lãi. Lãi suất thực (lãi suất trừ lạm phát) càng cao, giữ vàng càng thiệt.'],
+ xb:['Nước ngoài → USD','Lãi ở Mỹ cao hơn nơi khác, vốn ngoại đổ về, USD mạnh lên, hàng nhập khẩu rẻ đi.'],
+ run:['Ngân hàng → Hộ gia đình: rút tiền ồ ạt','Người gửi sợ ngân hàng mất khả năng trả, ai cũng muốn rút trước.'],
+ em:['Fed → Ngân hàng: cho vay khẩn cấp','Fed cho vay để ngân hàng trả người gửi mà không phải bán tháo trái phiếu lỗ.']
+};
+
+/* ---------- sidebar ---------- */
+function side(){
+  let i=0;
+  $('chs').innerHTML=CH.map(([t,ls],ci)=>`<div class="ch"><b>${t}</b>${ls.map((l,li)=>{i++;const on=ci===2&&li===1;return `<a href="${on?'./3-2.html':'#'}" class="${on?'on':''}${on&&done?' done':''}" ${on?'aria-current="page"':'aria-disabled="true" title="Sắp có"'}><span>${ci+1}.${li+1}</span>${l}</a>`}).join('')}</div>`).join('');
+  const n=done?1:0;
+  $('prog').textContent=`Tiến độ: ${n}/${TOTAL} bài`;
+  $('pbar').style.width=(n/TOTAL*100)+'%';
+}
+$('chs').addEventListener('click',e=>{const a=e.target.closest('a');if(a&&a.getAttribute('aria-disabled'))e.preventDefault()});
+$('menu').addEventListener('click',()=>$('side').classList.toggle('open'));
+
+/* ---------- tabs ---------- */
+const bar=(v,red)=>`<div class="bar"><i class="${red?'red':''}" style="width:${Math.round(Math.min(1,v)*100)}%"></i></div>`;
+const kv=(k,v)=>`<div class="kv"><span>${k}</span><b>${v}</b></div>`;
+function mortgage(rate){const i=rate/100/12,n=360,L=400000;return L*i/(1-Math.pow(1+i,-n))}
+function pane(c,f){
+  const T=S.tasks;
+  if(S.tab==='ov') return `
+   <p class="lead">Fed không trực tiếp lấy tiền của ai. Fed chỉ đổi <b>giá của tiền</b>: lãi suất qua đêm giữa các ngân hàng. Giá đó lan ra mọi khoản vay, mọi khoản gửi, và tiền tự chảy đến nơi trả lãi tốt hơn.</p>
+   <p>Khi lãi suất tăng: vay ít đi, gửi nhiều hơn, chi tiêu chậm lại, lạm phát hạ dần sau nhiều tháng. Trên thị trường, trái phiếu cũ mất giá, cổ phiếu bị định giá thấp hơn, vàng kém hấp dẫn, USD mạnh lên. Mặt trái: ngân hàng nào ôm nhiều trái phiếu dài hạn mua lúc lãi thấp sẽ âm thầm lỗ.</p>
+   ${S.dead?'<div class="alert">Ngân hàng đã sụp. Bấm "Đặt lại", rồi thử lại với một cầu chì bật sẵn hoặc bật nó giữa lúc người gửi đang rút.</div>':S.run?'<div class="alert">Người gửi đang rút tiền ồ ạt. Bật một cầu chì bên trên trước khi ngân hàng cạn tiền.</div>':''}
+   <h3>Thử thách</h3>
+   <ul class="tasks">
+    <li class="${T[0]?'ok':''}"><i></i><span>Kéo lãi suất lên từ 5% trở lên. Xem cổ phiếu, trái phiếu và vàng phản ứng ngay lập tức.</span></li>
+    <li class="${T[1]?'ok':''}"><i></i><span>Giữ lãi suất từ 4% trở lên trong 12 tháng. Lạm phát hạ chậm, thất nghiệp nhích lên: đó là độ trễ của chính sách.</span></li>
+    <li class="${T[2]?'ok':''}"><i></i><span>Bật "dồn vào trái phiếu dài hạn", bấm tăng sốc, rồi cứu ngân hàng bằng một cầu chì. Giống SVB tháng 3/2023.</span></li>
+   </ul>
+   <p class="note" style="margin-top:12px">Hoàn thành ${T.filter(Boolean).length}/3 thử thách${done?'. Bài đã được đánh dấu xong.':'.'}</p>`;
+  if(S.tab==='bl'){
+   const B=c.B, tot=B.res+B.loan+B.bond, dep=S.dep, scale=v=>Math.max(22,v*2.2);
+   const lossShown=Math.min(c.loss,B.bond);
+   return `<div class="grid">
+    <div><h3>Ngân hàng</h3>
+     <div class="bs"><div><h4>Tài sản</h4>
+      <div class="seg" style="height:${scale(B.res)}px"><span>Dự trữ</span></div>
+      <div class="seg" style="height:${scale(B.loan)}px"><span>Cho vay ${B.loan}</span></div>
+      <div class="seg" style="height:${scale(B.bond-lossShown)}px"><span>Trái phiếu ${nf(B.bond-lossShown)}</span></div>
+      ${lossShown>0.05?`<div class="seg loss" style="height:${scale(lossShown)}px"><span>Lỗ ${nf(lossShown)}</span></div>`:''}
+     </div><div><h4>Nguồn vốn</h4>
+      <div class="seg" style="height:${scale(dep)}px"><span>Tiền gửi ${nf(dep)}</span></div>
+      ${S.fedLoan>0?`<div class="seg loss" style="height:${scale(S.fedLoan)}px"><span>Vay Fed ${nf(S.fedLoan)}</span></div>`:''}
+      <div class="seg cap" style="height:${scale(Math.max(0,c.cap))}px"><span>Vốn ${nf(c.cap)}</span></div>
+     </div></div>
+     ${kv('Kỳ hạn trái phiếu đang giữ',B.dur+' năm')}
+     ${kv('Vốn sau khi tính lỗ',nf(c.cap)+' / 8')}
+    </div>
+    <div><h3>Hộ gia đình</h3>
+     ${kv('Lãi tiết kiệm',pct(c.dep))}
+     ${kv('Lãi vay mua nhà 30 năm',pct(c.mort))}
+     ${kv('Trả góp tháng, vay 400.000 USD',nf(mortgage(c.mort),0)+' USD')}
+     ${kv('Lãi suất thực (lãi − lạm phát)',pct(c.real))}
+    </div>
+    <div><h3>Doanh nghiệp</h3>
+     ${kv('Nhu cầu vay mới (gốc 100)',nf(c.loan,0))}
+     ${kv('Chi tiêu của khách (gốc 100)',nf(c.spend,0))}
+     ${kv('Thất nghiệp',pct(S.u,1))}
+    </div>
+    <div><h3>Thị trường</h3>
+     ${kv('Lợi suất trái phiếu 10 năm',pct(c.y10))}
+     ${kv('Giá trái phiếu 10 năm, coupon 2%',nf(c.bp))}
+     ${kv('Chỉ số cổ phiếu (gốc 100)',nf(c.stock,0))}
+     ${kv('Giá vàng (gốc 100)',nf(c.gold,0))}
+     ${kv('Chỉ số USD (gốc 100)',nf(c.usd,0))}
+    </div></div>
+    <p class="note" style="margin-top:12px">Bảng cân đối ngân hàng tính theo đơn vị 100 = tổng tài sản. Trái phiếu ghi theo giá thị trường.</p>`;
+  }
+  if(S.tab==='fl') return E.filter(e=>!e.red||f[e.id]>0).map(e=>`<div class="fl"><span>${FX[e.id][0]}</span>${bar(f[e.id],e.red)}<em>${nf(f[e.id]*100,0)}</em><p>${FX[e.id][1]}</p></div>`).join('')+'<p class="note" style="margin-top:10px">Cột số là cường độ dòng tiền, 100 là mạnh nhất. Độ dày đường và số chấm trên sơ đồ đi theo số này.</p>';
+  if(S.tab==='mt'){
+   const y=c.y10/100;
+   return `<div class="math">
+   <div><h3>Vì sao trái phiếu cũ mất giá</h3><div class="eq">P = Σ<sub>t=1..10</sub> 2 / (1 + ${nf(y*100,2)}%)<sup>t</sup> + 100 / (1 + ${nf(y*100,2)}%)<sup>10</sup> = <b>${nf(c.bp,2)}</b></div><p>Trái phiếu trả cố định 2 mỗi năm. Khi trái phiếu mới trả nhiều hơn, cái cũ chỉ bán được nếu hạ giá.</p></div>
+   <div><h3>Trả góp nhà mỗi tháng</h3><div class="eq">M = L · i / (1 − (1 + i)<sup>−n</sup>) = 400.000 · ${nf(c.mort/12,3)}% / (1 − (1 + ${nf(c.mort/12,3)}%)<sup>−360</sup>) = <b>${nf(mortgage(c.mort),0)} USD</b></div><p>Lãi vay nhà từ 3% lên 7% làm khoản trả góp tăng khoảng 60%. Đó là lý do mua nhà chững lại.</p></div>
+   <div><h3>Lãi suất thực</h3><div class="eq">lãi suất thực = ${pct(c.r)} − lạm phát ${pct(S.pi,1)} = <b>${pct(c.real)}</b></div><p>Âm nghĩa là giữ tiền mặt đang mất sức mua. Vàng thường lên khi con số này âm sâu.</p></div>
+   <div><h3>Lỗ trái phiếu của ngân hàng</h3><div class="eq">lỗ ≈ giá trị × kỳ hạn × Δ lợi suất = ${c.B.bond} × ${c.B.dur} × ${nf(Math.max(0,c.y10-1.6),2)}% = <b>${nf(c.loss,1)}</b></div><p>Vốn của ngân hàng là 8. Lỗ vượt 8 thì về lý thuyết ngân hàng đã âm vốn, dù chưa bán trái phiếu nào.</p></div>
+   <div><h3>Định giá cổ phiếu đơn giản</h3><div class="eq">P/E hợp lý ≈ 1 / (lợi suất 10 năm + phần bù rủi ro 5%) = 1 / ${pct(c.y10+5)} = <b>${nf(100/(c.y10+5),1)}</b></div></div>
+   </div>`;
+  }
+}
+
+/* ---------- render ---------- */
+function render(){
+  const c=calc(),f=flows(c);
+  $('rOut').textContent=pct(S.r);
+  $('rNote').textContent=S.r!==S.tr?'đang tăng dần tới '+pct(S.tr):S.r<1?'gần mức 0, tiền rẻ':S.r<3?'nới lỏng vừa':S.r<5?'thắt chặt':'thắt chặt mạnh';
+  $('r').value=S.tr;
+  $('chips').innerHTML=`<span>Tháng <b>${S.m}</b></span><span class="${S.pi>3?'bad':''}">Lạm phát <b>${pct(S.pi,1)}</b></span><span class="${S.u>5?'bad':''}">Thất nghiệp <b>${pct(S.u,1)}</b></span><span class="${c.cap<0?'bad':''}">Vốn ngân hàng <b>${nf(c.cap)}</b></span>`;
+  const V={fed:'Lãi suất '+pct(S.r),fx:'USD '+nf(c.usd,0),bank:S.dead?'ĐÃ SỤP':S.run?'Đang bị rút tiền':'Vốn '+nf(c.cap),hh:'Vay nhà '+pct(c.mort,1),firm:'Vay mới '+nf(c.loan,0),bond:'Giá '+nf(c.bp,0),stk:'Chỉ số '+nf(c.stock,0),gold:'Giá '+nf(c.gold,0)};
+  for(const k in N){N[k].v.textContent=V[k];N[k].g.classList.toggle('dead',k==='bank'&&S.dead);N[k].g.classList.toggle('hot',k==='bank'&&!S.dead&&(S.run||c.cap<0))}
+  for(const e of E){e.s=f[e.id];e.p.style.strokeWidth=e.s>0?2+e.s*10:0;e.t.style.display=e.s>0?'':'none'}
+  $('pane').innerHTML=pane(c,f);
+  for(const id of ['longB','fFed','fIns'])$(id).checked=S[id];
+  $('play').textContent=S.play?'Tạm dừng thời gian':'Chạy thời gian';
+}
+
+/* ---------- monthly tick ---------- */
+function tick(){
+  if(!S.play)return;
+  S.m++;
+  if(S.r<S.tr)S.r=Math.min(S.tr,S.r+0.375);
+  const c=calc();
+  const piStar=Math.max(-1,6.5-0.9*S.r), uStar=3.5+0.3*S.r;
+  S.pi+=(piStar-S.pi)/10; S.u+=(uStar-S.u)/12;
+  if(!S.dead){
+    if(c.cap<0&&!S.fIns)S.run=true;
+    if(S.fIns&&S.run){S.run=false;S.saved=true}
+    if(S.run){
+      S.ranOnce=true;
+      S.dep=Math.max(0,S.dep-9);
+      if(S.fFed){S.fedLoan+=9;S.saved=true;if(S.dep<60){S.run=false}}
+      else if(S.dep<55){S.dead=true;S.run=false}
+    }else if(S.dep<92&&!S.dead){S.dep=Math.min(92,S.dep+2);S.fedLoan=Math.max(0,S.fedLoan-1.5)}
+  }
+  if(S.r>=4){S.m4=S.m4==null?S.m:S.m4}else S.m4=null;
+  check();render();
+}
+function check(){
+  if(S.r>=5)S.tasks[0]=1;
+  if(S.m4!=null&&S.m-S.m4>=12)S.tasks[1]=1;
+  if(S.ranOnce&&S.saved&&!S.dead)S.tasks[2]=1;
+  if(!done&&S.tasks.every(Boolean)){done=true;try{localStorage.setItem('fin-3.2','1')}catch(e){}side()}
+}
+
+/* ---------- animation ---------- */
+const still=matchMedia('(prefers-reduced-motion: reduce)').matches;
+let t0=performance.now();
+function frame(now){
+  const t=(now-t0)/1000;
+  for(const e of E){
+    const n=Math.round(e.s*DOTS);
+    e.dots.forEach((d,i)=>{
+      if(i>=n){d.style.display='none';return}
+      d.style.display='';
+      const u=still?(i+.5)/DOTS:((S.play?t:0)*(0.18+e.s*0.25)+i/DOTS)%1;
+      const p=e.p.getPointAtLength(u*e.len);
+      d.setAttribute('cx',p.x);d.setAttribute('cy',p.y);
+    });
+  }
+  requestAnimationFrame(frame);
+}
+
+/* ---------- events ---------- */
+$('r').addEventListener('input',e=>{S.tr=S.r=+e.target.value;check();render()});
+$('play').addEventListener('click',()=>{S.play=!S.play;render()});
+$('reset').addEventListener('click',()=>{const k=S.tasks,tab=S.tab;S=fresh();S.tasks=k;S.tab=tab;render()});
+$('shock').addEventListener('click',()=>{S.tr=5;S.play=true;render()});
+for(const id of ['longB','fFed','fIns'])$(id).addEventListener('change',e=>{S[id]=e.target.checked;render()});
+$('tabs').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;S.tab=b.dataset.t;for(const x of $('tabs').children)x.setAttribute('aria-selected',x===b);render()});
+
+function start(d){
+  if(d&&typeof d==='object'&&'r' in d)S=Object.assign(fresh(),d);
+  for(const x of $('tabs').children)x.setAttribute('aria-selected',x.dataset.t===S.tab);
+  side();render();
+  setInterval(tick,900);
+  requestAnimationFrame(frame);
+}
+window.claude?.hot?.snapshot?.(()=>S);
+window.claude?.hot?.ready?window.claude.hot.ready(start):start(window.claude?.hot?.data??{});
+}
+</script>
+</body>
+</html>
